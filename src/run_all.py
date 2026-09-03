@@ -1,0 +1,27 @@
+"""전체 수집 파이프라인을 순서대로 실행 (①~⑥ + CSV 병합)."""
+import importlib
+import time
+
+STEPS = [
+    ("01_fetch_area_codes", "① 지역코드 확인"),
+    ("02_fetch_attractions", "② 관광지 목록 수집"),
+    ("03_fetch_details", "③④⑤ 상세정보·이용정보·이미지 수집"),
+    ("04_fetch_festivals", "⑥ 축제·행사 수집"),
+    ("05_merge_to_csv", "최종 CSV 병합"),
+]
+
+
+def main():
+    for module_name, label in STEPS:
+        print("\n" + "=" * 60)
+        print(f"STEP: {label} ({module_name})")
+        print("=" * 60)
+        module = importlib.import_module(module_name)
+        module.main()
+        time.sleep(1)
+
+    print("\n전체 수집 파이프라인 완료.")
+
+
+if __name__ == "__main__":
+    main()
