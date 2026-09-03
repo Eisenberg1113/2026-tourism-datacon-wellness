@@ -1,0 +1,39 @@
+{
+  "source": "TourAPI 4.0 (한국관광공사 국문 관광정보서비스, KorService2)",
+  "collected_at": "2026-09-03T18:28:03+09:00",
+  "count": 1,
+  "data": [
+    {
+      "addr1": "강원특별자치도 영월군 김삿갓면 김삿갓로 216-22",
+      "addr2": "난고김삿갓문학관",
+      "zipcode": "26246",
+      "cat1": "A02",
+      "cat2": "A0207",
+      "cat3": "A02070200",
+      "contentid": "141252",
+      "contenttypeid": "15",
+      "createdtime": "20060904090000",
+      "eventstartdate": "20251017",
+      "eventenddate": "20251019",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/56/3541356_image2_1.JPG",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/56/3541356_image3_1.JPG",
+      "cpyrhtDivCd": "Type3",
+      "mapx": "128.6017551925",
+      "mapy": "37.0795432684",
+      "mlevel": "6",
+      "modifiedtime": "20251023143000",
+      "areacode": "32",
+      "sigungucode": "8",
+      "tel": "033-375-6379, 033-375-6364",
+      "title": "김삿갓 문화제",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "750",
+      "lclsSystm1": "EV",
+      "lclsSystm2": "EV01",
+      "lclsSystm3": "EV010400",
+      "progresstype": "선택안함",
+      "festivaltype": "선택안함",
+      "_target_region_name": "영월군"
+    }
+  ]
+}

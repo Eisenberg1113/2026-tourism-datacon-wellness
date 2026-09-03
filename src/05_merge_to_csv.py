@@ -13,38 +13,14 @@ raw/tourapi/*.json 을 합쳐서 최종 CSV 2개를 만든다.
 - data_source, collected_date 컬럼 추가
 """
 import json
-from datetime import date
 
 import pandas as pd
 
-from config import RAW_DIR, OUTPUT_DIR, DATA_SOURCE_NAME, TARGET_SIGUNGU_NAMES
-
-TODAY = date.today().isoformat()
-
-ATTRACTION_COLUMNS = [
-    "content_id", "content_type_id", "name", "region", "address",
-    "latitude", "longitude", "description", "opening_hours", "closed_days",
-    "parking", "homepage", "image_url", "modified_time",
-    "location_missing", "data_source", "collected_date",
-]
-
-FESTIVAL_COLUMNS = [
-    "content_id", "festival_name", "region", "address",
-    "latitude", "longitude", "start_date", "end_date", "description",
-    "image_url", "data_source", "collected_date",
-]
-
-# detailIntro2는 contentTypeId별로 필드명이 다르다. (운영시간/휴무일/주차 필드명 매핑)
-# ※ TourAPI 문서 기준 필드명이며, 실제 응답에서 다른 이름으로 올 경우
-#    raw/tourapi/detail_intro.json 원본을 보고 이 매핑을 조정해야 할 수 있음.
-INTRO_FIELD_MAP = {
-    "12": {"opening_hours": "usetime", "closed_days": "restdate", "parking": "parking"},          # 관광지
-    "14": {"opening_hours": "usetimeculture", "closed_days": "restdateculture", "parking": "parkingculture"},  # 문화시설
-    "25": {"opening_hours": None, "closed_days": None, "parking": None},                            # 여행코스(운영시간 개념 없음)
-    "28": {"opening_hours": "usetimeleports", "closed_days": "restdateleports", "parking": "parkingleports"},  # 레포츠
-    "32": {"opening_hours": "checkintime", "closed_days": None, "parking": "parkinglodging"},        # 숙박(체크인시간으로 대체)
-    "39": {"opening_hours": "opentimefood", "closed_days": "restdatefood", "parking": "parkingfood"},  # 음식점
-}
+from config import RAW_DIR, OUTPUT_DIR, TARGET_SIGUNGU_NAMES, DATA_SOURCE_NAME
+from attraction_schema import (
+    ATTRACTION_COLUMNS, FESTIVAL_COLUMNS, INTRO_FIELD_MAP, TODAY,
+    to_float_or_none, clean_homepage, build_attraction_row,
+)
 
 
 def load_json(filename):
@@ -54,27 +30,6 @@ def load_json(filename):
         return []
     with open(path, encoding="utf-8") as f:
         return json.load(f)["data"]
-
-
-def to_float_or_none(value):
-    try:
-        if value in (None, "", "0", 0):
-            return None
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
-def clean_homepage(raw_html):
-    """homepage 필드가 <a href="...">...</a> 형태 HTML로 오는 경우가 많아 href만 추출."""
-    if not raw_html:
-        return ""
-    if "href=" in raw_html:
-        try:
-            return raw_html.split('href="')[1].split('"')[0]
-        except IndexError:
-            return raw_html
-    return raw_html
 
 
 def merge_attractions():
