@@ -11,6 +11,7 @@ STEPS = [
     ("06_fetch_wellness_ldong_codes", "⑦ 웰니스 API 법정동코드 확인"),
     ("07_fetch_wellness_theme", "⑧ 웰니스 태그 콘텐츠 수집"),
     ("08_merge_wellness_theme", "⑨ 웰니스 테마 컬럼 병합"),
+    ("09_refine_and_qa", "⑩ M3: 실내/실외 태그 + 웰니스 키워드 검수"),
 ]
 
 
