@@ -9,3 +9,4 @@ venv/
 
 # OS 잡파일
 .DS_Store
+__pycache__/
