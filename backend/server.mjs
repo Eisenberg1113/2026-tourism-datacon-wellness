@@ -1,0 +1,46 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { loadData, HttpError } from './data.mjs';
+import { fetchLiveDetail } from './tourapi.mjs';
+
+const assets=new Map([
+  ...['index','recommend','course','attraction','criteria'].map(page=>[page==='index'?'/':'/'+page,[page+'.html','text/html; charset=utf-8']]),
+  ...['app','recommend','course','attraction'].map(script=>['/'+script+'.js',[script+'.js','text/javascript; charset=utf-8']]),
+  ['/style.css',['style.css','text/css; charset=utf-8']],
+]);
+export async function createApp({apiKey=process.env.TOURAPI_SERVICE_KEY||'',fetchImpl=fetch}={}) {
+  const data=await loadData();
+  return createServer(async(req,res)=>{
+    res.setHeader('X-Content-Type-Options','nosniff');
+    res.setHeader('Referrer-Policy','no-referrer');
+    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
+    try {
+      if(req.method!=='GET')throw new HttpError(405,'지원하지 않는 요청 방식입니다.');
+      const url=new URL(req.url,'http://localhost');
+      if(url.pathname==='/api/options')return json(200,{...data.options,liveConfigured:Boolean(apiKey&&!apiKey.includes('여기에_'))});
+      if(url.pathname==='/api/recommendations')return json(200,data.recommend(Object.fromEntries(url.searchParams)));
+      const courseMatch=url.pathname.match(/^\/api\/courses\/([^/]+)$/);
+      if(courseMatch)return json(200,data.course(decodeURIComponent(courseMatch[1])));
+      const match=url.pathname.match(/^\/api\/attractions\/([^/]+)(\/live)?$/);
+      if(match) {
+        const id=decodeURIComponent(match[1]);
+        if(!data.has(id))throw new HttpError(404,'관광지를 찾을 수 없습니다.');
+        if(match[2])return json(200,await fetchLiveDetail(id,{apiKey,fetchImpl}));
+        const month=url.searchParams.get('month');
+        if(month&&!data.options.months.includes(month))throw new HttpError(400,'지원하지 않는 분석 기준월입니다.');
+        return json(200,data.detail(id,month));
+      }
+      const asset=assets.get(url.pathname);
+      if(!asset)throw new HttpError(404,'페이지를 찾을 수 없습니다.');
+      const content=await readFile(new URL('../frontend/'+asset[0],import.meta.url));
+      res.writeHead(200,{'Content-Type':asset[1]});res.end(content);
+    } catch(error) {json(error.status||500,{error:error.status?error.message:'서버에서 요청을 처리하지 못했습니다.'});}
+  });
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const server=await createApp();
+  const port=Number(process.env.PORT||3000);
+  server.listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`강원 쉼여행: http://localhost:${port}`));
+}

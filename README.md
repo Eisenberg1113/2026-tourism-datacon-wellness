@@ -1,5 +1,13 @@
 # TourAPI 관광지 데이터 수집 (강원 비수기 웰니스 관광 코스 추천 서비스)
 
+## 웹 MVP 실행
+
+Node.js 24 / npm 11 설치 후 저장소 루트에서 `npm ci`, `npm start`를 실행하고 [http://localhost:3000](http://localhost:3000)에 접속합니다. 개발은 `npm run dev`, API 검증은 `npm test`입니다.
+
+화면 코드는 `frontend/`, 서버 코드는 `backend/`에 분리했습니다. 현재는 사진 없이 2026년 3·4월 분석 코스 조회, 테마 필터, 코스 선택, 관광지 상세와 외부 지도 검색을 제공합니다. `.env`에 실제 TourAPI 키를 넣으면 상세에서 최신 기본정보를 조회할 수 있습니다. 실시간 예보·휴무 필터·실제 주행시간은 아직 구현되지 않았습니다.
+
+팀 설치 안내: [docs/NODE_SETUP.md](docs/NODE_SETUP.md). API 안내: [backend/README.md](backend/README.md).
+
 대상 지역: 인제군 · 고성군 · 영월군 · 평창군
 API: TourAPI 4.0 KorService2 (한국관광공사 국문 관광정보서비스)
 

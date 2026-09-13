@@ -1,0 +1,100 @@
+{
+  "source": "강원_웰니스관광_분석용_정제데이터_검수반영.xlsx",
+  "source_sha256": "3136441148d4410a9b91e70032caf28c493ebbd1a50223bed17eec12f6ba7357",
+  "generated_at": "2026-09-13T08:10:04.142499+00:00",
+  "outputs": [
+    {
+      "file": "data/processed/monthly_visitors.csv",
+      "sheet": "Monthly_Visitors",
+      "rows": 48,
+      "columns": 6,
+      "sha256": "fa68d566adc3f2fc4e239dd65b6195c917b2f39d1d229b4fb560ac716eff0258"
+    },
+    {
+      "file": "data/processed/navigation_monthly.csv",
+      "sheet": "Navigation_Monthly",
+      "rows": 480,
+      "columns": 5,
+      "sha256": "e9ff2976cfdc31e50f5a8c393a1960bd8ab3e589e6b505a2f6727985a5a91508"
+    },
+    {
+      "file": "data/processed/residence_distribution.csv",
+      "sheet": "Residence",
+      "rows": 1016,
+      "columns": 4,
+      "sha256": "3dff9e89c4b13504d67887b2a081fd9eb8f0bf0d7cf1433f5cdecbcabeae803f"
+    },
+    {
+      "file": "data/processed/distance_distribution.csv",
+      "sheet": "Distance",
+      "rows": 23,
+      "columns": 5,
+      "sha256": "d1e1304b4b70fcb87113abb69d4f41962a9fb543cf05f2b1e8e833f29946117e"
+    },
+    {
+      "file": "data/processed/age_gender_distribution.csv",
+      "sheet": "Age_Gender",
+      "rows": 32,
+      "columns": 5,
+      "sha256": "389eaf088cff1145d928f2e0ca81cd5b7886703425e0ddadafca90314ec069a5"
+    },
+    {
+      "file": "data/processed/navigation_category.csv",
+      "sheet": "Navigation_Category",
+      "rows": 157,
+      "columns": 6,
+      "sha256": "76016c65a0ec326b18f1bdb3bfeba4d0c391228ffb679f6e26d9c2cab00d43af"
+    },
+    {
+      "file": "data/processed/local_nonlocal_interest.csv",
+      "sheet": "Local_Nonlocal",
+      "rows": 36,
+      "columns": 5,
+      "sha256": "fd1a64079c7e8ba646ac81bfd89123f0aa7e367c5bb5ac9127ef72a37097000e"
+    },
+    {
+      "file": "data/processed/foreign_visitors.csv",
+      "sheet": "Foreign_Visitors",
+      "rows": 100,
+      "columns": 4,
+      "sha256": "3a8a6fb6f8a211235a31d6f1afb5ef1897792117abf42c7b638ec11efac09443"
+    },
+    {
+      "file": "data/processed/attractions.csv",
+      "sheet": "Attractions",
+      "rows": 705,
+      "columns": 27,
+      "sha256": "b7f8d75167dc2786795084b80d9b7b9f1dcc118af7c7b9fbf08185c588445b74"
+    },
+    {
+      "file": "data/processed/festivals.csv",
+      "sheet": "Festivals",
+      "rows": 1,
+      "columns": 14,
+      "sha256": "68eafbc4292a4f7bd7b0abe346382ab640386f6b8e3ad9e2bd5145b5976bb69d"
+    },
+    {
+      "file": "data/processed/review_queue.csv",
+      "sheet": "Review_Queue",
+      "rows": 185,
+      "columns": 14,
+      "sha256": "db132d580ac93b332ec82e59220f4a9a79d62abf46cd73e9d765dc25d82654cc"
+    },
+    {
+      "file": "data/processed/coordinate_check.csv",
+      "sheet": "Coordinate_Check",
+      "rows": 43,
+      "columns": 10,
+      "sha256": "e6774fa9a7ea8e11111e320641f44ad3d81497972128cc2348374285bcb49453"
+    }
+  ],
+  "verification": {
+    "csv_source_equality": 12,
+    "M4_inputs_unchanged": true,
+    "M5_recomputed_equivalent": true,
+    "course_count": 18,
+    "coordinate_review_rows": 43,
+    "coordinate_review_pending": 0
+  },
+  "legacy_workbook": "data/processed/gangwon_wellness_tourism_cleaned.xlsx is an unchanged historical pre-review file, not a current source"
+}

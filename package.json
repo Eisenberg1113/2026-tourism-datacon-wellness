@@ -1,0 +1,18 @@
+{
+  "name": "gangwon-wellness-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/server.mjs",
+    "dev": "node --env-file-if-exists=.env --watch backend/server.mjs",
+    "test": "node --test backend/test/*.test.mjs"
+  },
+  "description": "강원 비수기 웰니스 관광 웹 MVP 개발 환경",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "dependencies": {
+    "csv-parse": "^6.2.1"
+  }
+}

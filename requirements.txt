@@ -1,4 +1,9 @@
+# Python data pipeline dependencies: python -m pip install -r requirements.txt
+# Web MVP: install Node.js 24 LTS (with npm 11) separately, then run npm ci.
+# Node dependencies are managed in package.json / package-lock.json, not pip.
+# Team setup guide: docs/NODE_SETUP.md
 requests>=2.31.0
 python-dotenv>=1.0.0
 pandas>=2.0.0
 openpyxl>=3.1.0
+matplotlib>=3.8.0

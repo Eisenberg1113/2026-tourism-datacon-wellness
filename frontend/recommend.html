@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>코스 추천 · 강원 쉼여행</title><link rel="stylesheet" href="/style.css"><script type="module" src="/recommend.js"></script></head>
+<body><a class="skip" href="#main">본문으로 이동</a>
+  <header><a class="brand" href="/">강원 <strong>쉼여행</strong><span>FUNCTIONAL MVP</span></a><nav aria-label="주 메뉴"><a href="/recommend" aria-current="page">코스 찾기</a><a href="/#regions">지역 둘러보기</a><a href="/criteria">추천 기준</a></nav></header>
+<main id="main">
+<div class="page-heading"><a href="/" class="back-link">← 홈</a><h1>나에게 맞는 코스 찾기</h1><p class="muted">여행 조건을 선택하고 추천 코스를 비교해 보세요.</p></div>    <section class="planner" id="planner" aria-labelledby="planner-title"><div class="section-head"><div><p class="eyebrow">PLAN YOUR REST</p><h2 id="planner-title">어떤 하루를 보내고 싶으세요?</h2></div><span class="pill">2026년 3·4월 분석 데이터</span></div>
+      <p class="muted">현재는 과거 분석 코스를 조회하는 기능 시연입니다. 날짜의 일자별 날씨·휴무는 아직 반영되지 않습니다.</p>
+      <form id="search-form"><div class="field"><label for="region">여행 지역</label><select id="region" name="region" required disabled><option value="">지역 선택</option></select></div><div class="field"><label for="date">여행 날짜</label><input id="date" name="date" type="date" min="2026-03-01" max="2026-04-30" value="2026-03-15" required aria-describedby="date-help"><small id="date-help">2026.03.01 – 04.30</small></div><div class="field"><label for="theme">웰니스 테마</label><select id="theme" name="theme" disabled></select></div><button id="search" type="submit" disabled>나에게 맞는 코스 찾기 <span aria-hidden="true">→</span></button></form>
+      <p id="config-status" class="muted"></p><div id="status" role="status" aria-live="polite">선택 항목을 불러오는 중입니다.</div><button id="retry-options" class="secondary" hidden type="button">다시 연결하기</button>
+    </section>    <section id="results" class="content-section" aria-labelledby="results-title" hidden><div class="section-head"><h2 id="results-title" tabindex="-1">추천 코스</h2><span id="result-count" class="pill"></span></div><p id="result-note" class="muted"></p><div id="course-list" class="cards"></div></section>
+</main>
+  <footer><strong>강원 쉼여행</strong><span>2026 관광데이터 활용 프로젝트 · 출처: ⓒ한국관광공사</span></footer>
+</body></html>

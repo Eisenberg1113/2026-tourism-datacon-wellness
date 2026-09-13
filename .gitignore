@@ -1,5 +1,11 @@
 # 인증키 절대 커밋 금지
 .env
+.env.*
+!.env.example
+
+# Node.js dependencies and logs
+node_modules/
+npm-debug.log*
 
 # 파이썬 캐시
 __pycache__/
