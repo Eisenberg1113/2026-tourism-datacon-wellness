@@ -6,15 +6,18 @@ import { fetchLiveDetail } from './tourapi.mjs';
 
 const assets=new Map([
   ...['index','recommend','course','attraction','criteria'].map(page=>[page==='index'?'/':'/'+page,[page+'.html','text/html; charset=utf-8']]),
-  ...['app','recommend','course','attraction'].map(script=>['/'+script+'.js',[script+'.js','text/javascript; charset=utf-8']]),
+  ...['app','recommend','course','attraction','home','course-map'].map(script=>['/'+script+'.js',[script+'.js','text/javascript; charset=utf-8']]),
+  ...[1,2,3,4,5,6].map(n=>['/assets/landscape-'+n+'.jpg',['assets/landscape-'+n+'.jpg','image/jpeg']]),
+  ['/vendor/leaflet.js',['../node_modules/leaflet/dist/leaflet.js','text/javascript; charset=utf-8']],
+  ['/vendor/leaflet.css',['../node_modules/leaflet/dist/leaflet.css','text/css; charset=utf-8']],
   ['/style.css',['style.css','text/css; charset=utf-8']],
 ]);
 export async function createApp({apiKey=process.env.TOURAPI_SERVICE_KEY||'',fetchImpl=fetch}={}) {
   const data=await loadData();
   return createServer(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
-    res.setHeader('Referrer-Policy','no-referrer');
-    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
     const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
     try {
       if(req.method!=='GET')throw new HttpError(405,'지원하지 않는 요청 방식입니다.');

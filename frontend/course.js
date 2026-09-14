@@ -1,3 +1,4 @@
+import { renderCourseMap } from './course-map.js';
 import { $, text, api, errorMessage, context, link } from './app.js';
 const query=new URLSearchParams(location.search);
 const back=context(query);
@@ -20,6 +21,7 @@ async function init(){
       const next=new URLSearchParams(back);next.set('id',stop.id);next.set('month',course.month);next.set('course',course.id);
       item.append(link('관광지 상세 보기','/attraction',next,'button-link secondary'));list.append(item);
     });box.append(list);
+    renderCourseMap(box,course,back,list);
   }catch(e){$('page-status').textContent=errorMessage(e);}
 }
 init();
