@@ -21,7 +21,7 @@ export function renderCourseMap(box,course,back,list){
     const popup=document.createElement('div');
     const params=new URLSearchParams(back);params.set('id',stop.id);params.set('month',course.month);params.set('course',course.id);
     popup.append(text('strong',`${stop.visitOrder}. ${stop.name}`),text('p',stop.address),link('관광지 상세 보기','/attraction',params));
-    L.marker([stop.latitude,stop.longitude],{title:`${stop.visitOrder}. ${stop.name}`,alt:`${stop.visitOrder}. ${stop.name}`,icon:L.divIcon({className:'course-marker',html:String(stop.visitOrder),iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map).bindPopup(popup);
+    L.marker([stop.latitude,stop.longitude],{title:`${stop.visitOrder}. ${stop.name}`,alt:`${stop.visitOrder}. ${stop.name}`,icon:L.divIcon({className:'course-marker',html:String(stop.visitOrder),iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map).bindPopup(popup,{maxWidth:Math.max(140,Math.min(280,container.clientWidth-70))});
   });
   const fit=()=>map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:14});
   fit();

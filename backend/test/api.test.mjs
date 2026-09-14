@@ -13,17 +13,20 @@ test('real data: region and month filter preserves existing course count and ord
   await withApp(async base => {
     const meta = await (await fetch(base + '/api/options')).json();
     assert.deepEqual(meta.months, ['2026-03', '2026-04']);
-    for (const [region, count] of [['고성군', 1], ['인제군', 2], ['영월군', 3], ['평창군', 3]]) {
-      const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date:'2026-03-15',theme:'all'}));
+    for (const month of meta.months) for (const [region, count] of [['고성군', 1], ['인제군', 2], ['영월군', 3], ['평창군', 3]]) {
+      const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date:month+'-15',theme:'all'}));
       assert.equal(response.status, 200);
       const result = await response.json();
       assert.equal(result.courses.length, count);
       assert.equal(result.basis, 'historical-analysis');
       for (const course of result.courses) {
         assert.equal(course.region, region);
-        assert.equal(course.month, '2026-03');
+        assert.equal(course.month, month);
         assert.deepEqual(course.stops.map(s => s.visitOrder), [1,2,3]);
         assert.ok(course.reason);
+        for(const stop of course.stops){assert.ok(Number.isFinite(stop.latitude));assert.ok(Number.isFinite(stop.longitude));}
+        const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id))).json();
+        assert.deepEqual(detail,course);
       }
     }
   });
