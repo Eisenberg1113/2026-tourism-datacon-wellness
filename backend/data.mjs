@@ -9,6 +9,14 @@ export const THEMES = [
   {id:'relax',name:'온천과 휴식'}, {id:'walk',name:'걷기와 산책'},
 ];
 const WORDS = {forest:/숲|산림|휴양림|자연|수목원/,relax:/온천|찜질|명상|힐링|휴식|스파/,walk:/산책|둘레길|트레킹|탐방|걷기/};
+const KOR_WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+
+// 날짜 문자열(YYYY-MM-DD)의 한국 시간 기준 요일을 반환. 서버 타임존에 관계없이
+// 항상 KST(+09:00) 기준으로 계산되도록 명시적으로 오프셋을 붙임.
+function weekdayOf(dateStr) {
+  return KOR_WEEKDAY[new Date(`${dateStr}T00:00:00+09:00`).getDay()];
+}
+
 export class HttpError extends Error {
   constructor(status,message) {super(message);this.status=status;}
 }
@@ -23,12 +31,19 @@ function unique(rows,key,label) {
 const number = v => v===''||v==null ? null : Number.isFinite(Number(v)) ? Number(v) : null;
 
 export async function loadData() {
-  const [attractions,scores,stops,summaries]=await Promise.all([
+  const [attractions,scores,stops,summaries,closures]=await Promise.all([
     csv('data/processed/attractions.csv'),csv('scoring/output/attraction_scores_with_reasons.csv'),
     csv('scoring/output/recommended_courses.csv'),csv('scoring/output/recommended_courses_with_reasons.csv'),
+    csv('scoring/output/closure_structured.csv'),
   ]);
   const byId=unique(attractions,a=>a.content_id,'Attractions');
   const byScore=unique(scores,s=>`${s.content_id}|${s.month}`,'Scores');
+  const byClosure = new Map(closures.map(c => [c.content_id, c]));
+  function closedWeekdaysOf(contentId) {
+    const c = byClosure.get(contentId);
+    if (!c || !c.closedWeekdays) return [];
+    return c.closedWeekdays.split(',').filter(Boolean);
+  }
   for(const a of attractions) {
     if(!['실내','실외','혼합'].includes(a.final_indoor_outdoor)||!['Y','N'].includes(a.final_wellness_flag))throw new Error('Final review fields missing or invalid');
   }
@@ -45,6 +60,7 @@ export async function loadData() {
       address:a.address,latitude:number(a.latitude),longitude:number(a.longitude),
       description:a.description,indoorOutdoor:a.final_indoor_outdoor,wellness:a.final_wellness_flag==='Y',
       officialTheme:a.wellness_theme_name||null,openingHours:a.opening_hours||null,closedDays:a.closed_days||null,
+      closedWeekdays: closedWeekdaysOf(a.content_id),
       source:a.data_source,collectedDate:a.collected_date,reason:s?.recommend_reason||null,
       score:s?number(s.total_score):null,basis:'historical-analysis',
     };
@@ -61,10 +77,13 @@ export async function loadData() {
   });
   const months=[...new Set(scores.map(s=>s.month))].sort();
   const regions=['인제군','고성군','영월군','평창군'];
-  return {detail,course(id){
+  return {detail,course(id,date){
     const result=courses.find(c=>c.id===id);
     if(!result)throw new HttpError(404,'코스를 찾을 수 없습니다.');
-    return result;
+    if(!date)return result;
+    const targetWeekday=weekdayOf(date);
+    const stopsWithWarning=result.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
+    return {...result,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
   },has:id=>byId.has(id),options:{regions,months,themes:THEMES},recommend(query){
     const {region,date,theme='all'}=query;
     if(!regions.includes(region))throw new HttpError(400,'여행 지역을 선택해 주세요.');
@@ -72,7 +91,13 @@ export async function loadData() {
     const month=date.slice(0,7);
     if(!months.includes(month))throw new HttpError(400,'현재 분석 결과는 2026년 3월과 4월만 지원합니다.');
     if(!THEMES.some(t=>t.id===theme))throw new HttpError(400,'올바른 테마를 선택해 주세요.');
-    return {basis:'historical-analysis',date,month,courses:courses.filter(c=>c.region===region&&c.month===month&&(theme==='all'||c.themes.includes(theme))),
-      notice:'월별 과거 분석에 기반한 코스입니다. 당일 예보·휴무·실제 주행시간을 반영한 결과는 아닙니다.'};
+    const filtered=courses.filter(c=>c.region===region&&c.month===month&&(theme==='all'||c.themes.includes(theme)));
+    const targetWeekday=weekdayOf(date);
+    const withClosureInfo=filtered.map(c=>{
+      const stopsWithWarning=c.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
+      return {...c,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
+    });
+    return {basis:'historical-analysis',date,month,courses:withClosureInfo,
+      notice:'월별 과거 분석에 기반한 코스입니다. 당일 예보·실제 주행시간을 반영한 결과는 아닙니다. 방문일 기준 정기휴무는 반영했으나, 계절 한정·임시 휴무는 별도 확인이 필요합니다.'};
   }};
 }

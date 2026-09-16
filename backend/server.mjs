@@ -25,7 +25,7 @@ export async function createApp({apiKey=process.env.TOURAPI_SERVICE_KEY||'',fetc
       if(url.pathname==='/api/options')return json(200,{...data.options,liveConfigured:Boolean(apiKey&&!apiKey.includes('여기에_'))});
       if(url.pathname==='/api/recommendations')return json(200,data.recommend(Object.fromEntries(url.searchParams)));
       const courseMatch=url.pathname.match(/^\/api\/courses\/([^/]+)$/);
-      if(courseMatch)return json(200,data.course(decodeURIComponent(courseMatch[1])));
+      if(courseMatch)return json(200,data.course(decodeURIComponent(courseMatch[1]),url.searchParams.get('date')||undefined));
       const match=url.pathname.match(/^\/api\/attractions\/([^/]+)(\/live)?$/);
       if(match) {
         const id=decodeURIComponent(match[1]);

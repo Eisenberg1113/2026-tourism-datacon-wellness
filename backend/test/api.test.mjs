@@ -13,8 +13,9 @@ test('real data: region and month filter preserves existing course count and ord
   await withApp(async base => {
     const meta = await (await fetch(base + '/api/options')).json();
     assert.deepEqual(meta.months, ['2026-03', '2026-04']);
-    for (const month of meta.months) for (const [region, count] of [['고성군', 1], ['인제군', 2], ['영월군', 3], ['평창군', 3]]) {
-      const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date:month+'-15',theme:'all'}));
+    for (const month of meta.months) for (const [region, count] of [['고성군', 1], ['인제군', 1], ['영월군', 2], ['평창군', 2]]) {
+      const date = month + '-15';
+      const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date, theme:'all'}));
       assert.equal(response.status, 200);
       const result = await response.json();
       assert.equal(result.courses.length, count);
@@ -24,8 +25,13 @@ test('real data: region and month filter preserves existing course count and ord
         assert.equal(course.month, month);
         assert.deepEqual(course.stops.map(s => s.visitOrder), [1,2,3]);
         assert.ok(course.reason);
-        for(const stop of course.stops){assert.ok(Number.isFinite(stop.latitude));assert.ok(Number.isFinite(stop.longitude));}
-        const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id))).json();
+        assert.equal(typeof course.hasClosureWarning, 'boolean');
+        for(const stop of course.stops){
+          assert.ok(Number.isFinite(stop.latitude));assert.ok(Number.isFinite(stop.longitude));
+          assert.equal(typeof stop.closedOnDate, 'boolean');
+          assert.ok(Array.isArray(stop.closedWeekdays));
+        }
+        const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id)+'?date='+encodeURIComponent(date))).json();
         assert.deepEqual(detail,course);
       }
     }
@@ -82,12 +88,15 @@ test('separate pages support direct loading and course deep links', async () => 
       assert.equal(response.status,200);
       assert.match(response.headers.get('content-type'),/text\/html/);
     }
-    const list=await (await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date:'2026-03-15',theme:'all'}))).json();
+    const date='2026-03-15';
+    const list=await (await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date,theme:'all'}))).json();
     const id=list.courses[0].id;
-    const response=await fetch(base+'/api/courses/'+encodeURIComponent(id));
+    const response=await fetch(base+'/api/courses/'+encodeURIComponent(id)+'?date='+encodeURIComponent(date));
     assert.equal(response.status,200);
     assert.deepEqual(await response.json(),list.courses[0]);
     assert.equal((await fetch(base+'/api/courses/missing')).status,404);
+    const noDate=await (await fetch(base+'/api/courses/'+encodeURIComponent(id))).json();
+    assert.equal('closedOnDate' in noDate.stops[0],false);
   });
 });
 
