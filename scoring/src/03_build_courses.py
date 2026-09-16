@@ -20,7 +20,7 @@ import pandas as pd
 from scoring_config import (
     DISTANCES_CSV, OUTPUT_DIR, TARGET_MONTHS,
     COURSE_STOPS, COURSE_MAX_TOTAL_DISTANCE_KM, COURSES_PER_REGION,
-    COURSE_EXCLUDED_CATEGORIES,
+    COURSE_EXCLUDED_CATEGORIES, COURSE_EXCLUDED_NAME_KEYWORDS,
 )
 
 
@@ -86,6 +86,10 @@ def main():
             # 코스 방문지로 부적합한 카테고리 제외 (기본: 숙박)
             if COURSE_EXCLUDED_CATEGORIES:
                 g = g[~g["category_name"].isin(COURSE_EXCLUDED_CATEGORIES)]
+            # 카테고리가 숙박이 아니어도 이름에 숙박/체류 시설 키워드가 있으면 제외
+            if COURSE_EXCLUDED_NAME_KEYWORDS:
+                pattern = "|".join(COURSE_EXCLUDED_NAME_KEYWORDS)
+                g = g[~g["name"].str.contains(pattern, regex=True, na=False)]
             g = g.sort_values("total_score", ascending=False)
             candidates = g.to_dict("records")
 
