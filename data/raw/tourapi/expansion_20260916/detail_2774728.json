@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2774728"
+  },
+  "fetched_at": "2026-09-16T10:44:40Z",
+  "items": [
+    {
+      "contentid": "2774728",
+      "contenttypeid": "12",
+      "title": "묵호항수변공원",
+      "createdtime": "20211116191834",
+      "modifiedtime": "20251125161745",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"https://www.dh.go.kr/tour/index.do\" target=\"_blank\" title=\"새창 : 동해관광 홈페이지로 이동\">https://www.dh.go.kr/tour/</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/42/3573742_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/42/3573742_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE03",
+      "lclsSystm3": "VE030500",
+      "cat1": "A02",
+      "cat2": "A0202",
+      "cat3": "A02020700",
+      "addr1": "강원특별자치도 동해시 일출로 92-11 (묵호진동)",
+      "addr2": "",
+      "zipcode": "25718",
+      "mapx": "129.1174169812",
+      "mapy": "37.5509989487",
+      "mlevel": "6",
+      "overview": "묵호항 방파제를 따라 조성된 수변공원으로 해돋이 명소로 유명하다. 묵호항과 연결되어 동해바다를 감상할 수 있고 돌계단에서 해돋이를 구경하는 관광객이 많다. 곳곳에 조형물이 설치돼 있어 포토존으로 활용된다. 방파제 반대편에는 도째비골 해랑 전망대가 있어 바다를 좀 더 가까이 보며 사진을 찍을 수 있다. 수변공원 전망대에서는 360도로 사방을 둘러볼 수 있어 묵호항 일대와 논골담길, 수변공원 경관을 조망할 수 있다."
+    }
+  ]
+}

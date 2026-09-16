@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "127649"
+  },
+  "fetched_at": "2026-09-16T10:44:53Z",
+  "items": [
+    {
+      "contentid": "127649",
+      "contenttypeid": "12",
+      "title": "두타산",
+      "createdtime": "20030624090000",
+      "modifiedtime": "20250316215743",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a title=\"동해관광 사이트로 이동\" href=\"https://www.dh.go.kr/tour/contents.do?key=1130\" target=\"_blank\">http://www.dh.go.kr/tour/</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/59/2676059_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/59/2676059_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA01",
+      "lclsSystm3": "NA010100",
+      "cat1": "A01",
+      "cat2": "A0101",
+      "cat3": "A01010400",
+      "addr1": "강원특별자치도 동해시 삼화로 538 (삼화동)",
+      "addr2": "",
+      "zipcode": "25746",
+      "mapx": "129.0194506792",
+      "mapy": "37.4634293524",
+      "mlevel": "6",
+      "overview": "동해시 삼화동에서 서남쪽으로 약 10.2㎞ 떨어진 두타산은 높이 1,357m로 북쪽으로 무릉 계곡, 동쪽으로 고천계곡, 남쪽으로는 태백산군, 서쪽으로는 중봉산 12 당골을 품은 산이다. 두타산은 많은 전설과 역사를 간직한 유서 깊은 산이며, 두타산에서 삼화사에 이르는 3.1㎞의 계곡에는 무릉 계곡을 비롯하여 두타산성, 금란성, 용추폭포, 쌍폭포와 삼척 쪽으로 오십천, 천은사 등의 수많은 관광명소가 있어 등산객들의 발길을 쉬어 가게 한다. 동해바다의 높은 돛대를 상징하듯, 빌딩 숲처럼 암릉과 기암절경이 호위하는 해발 470m 마천루는 금강산 바위 위로 아슬아슬하게 조성된 잔도 데크 길을 따라 두타 협곡과 주변 풍광이 가장 잘 보이는 지점에 있다. 용추폭포와  쌍폭포, 무릉 계곡 단풍의 명소가 파노라마처럼 펼쳐져 있고, 박달나무와 서어나무 군락지의 원시림이 살아 숨 쉬는 명산이다."
+    }
+  ]
+}

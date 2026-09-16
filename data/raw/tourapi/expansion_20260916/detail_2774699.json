@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2774699"
+  },
+  "fetched_at": "2026-09-16T10:44:43Z",
+  "items": [
+    {
+      "contentid": "2774699",
+      "contenttypeid": "12",
+      "title": "정동진조각공원",
+      "createdtime": "20211116184834",
+      "modifiedtime": "20250322220910",
+      "tel": "",
+      "telname": "",
+      "homepage": "",
+      "firstimage": "",
+      "firstimage2": "",
+      "cpyrhtDivCd": "",
+      "areacode": "32",
+      "sigungucode": "1",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "150",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE03",
+      "lclsSystm3": "VE030500",
+      "cat1": "A02",
+      "cat2": "A0202",
+      "cat3": "A02020700",
+      "addr1": "강원특별자치도 강릉시 강동면 헌화로 950-39",
+      "addr2": "",
+      "zipcode": "25631",
+      "mapx": "129.0439806318",
+      "mapy": "37.6820268345",
+      "mlevel": "6",
+      "overview": "정동진조각공원은 썬크루즈 리조트 내에 위치한 사설 공원이다. 동해는 물론 해수욕장과 기차역과 해안도로를 한눈에 조망할 수 있다. 최옥영과 원인종, 김희경 등 조각가 10인의 작품 20여 점이 전시되어 있다. 2000년 6월에 개장한 장승공원에는 안동 하회마을의 조각가 김종흥이 제작한 통일 대장군, 해돋이 대장군, 득남 여장군 등 230기의 장승이 있다. 축복의 손, 하늘계단 등 포토존이 잘 조성되어 있어서 정동진을 찾는 연인과 가족 단위의 관람객이 많다."
+    }
+  ]
+}

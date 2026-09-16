@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2711054"
+  },
+  "fetched_at": "2026-09-16T10:44:49Z",
+  "items": [
+    {
+      "contentid": "2711054",
+      "contenttypeid": "28",
+      "title": "추암오토캠핑장",
+      "createdtime": "20210325024237",
+      "modifiedtime": "20260831153708",
+      "tel": "",
+      "telname": "",
+      "homepage": "http://chuamautocamping.or.kr",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/54/4105954_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/54/4105954_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "AC",
+      "lclsSystm2": "AC05",
+      "lclsSystm3": "AC050200",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 촛대바위길 28 (추암동)",
+      "addr2": "",
+      "zipcode": "25790",
+      "mapx": "129.1591918431",
+      "mapy": "37.4770967237",
+      "mlevel": "6",
+      "overview": "해돋이 명소로 유명한 동해 추암해변에 위치한 캠핑장으로, 해변과 약 89m 거리에 있어 도보 1분이면 바닷가에 닿을 수 있다. 추암해변의 아름다운 해돋이와 절경을 가까이에서 감상할 수 있는 것이 가장 큰 매력이다.\n캠핑장은 자동차 캠핑장 32면과 일반 캠핑장 9면으로 구성되어 있다. 자동차 캠핑장은 사이트 바로 옆에 차량을 주차할 수 있으며, 일반 캠핑장은 캠핑장 내 별도 주차장을 이용한다. 각 사이트에서 10~15m 이내에 전기 배전시설을 이용할 수 있으며, 화장실, 취사장, 샤워장, 개수대, 관리사무소 등 편의시설을 갖추고 있어 쾌적하게 캠핑을 즐길 수 있다."
+    }
+  ]
+}

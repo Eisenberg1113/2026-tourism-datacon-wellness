@@ -13,7 +13,7 @@ test('real data: region and month filter preserves existing course count and ord
   await withApp(async base => {
     const meta = await (await fetch(base + '/api/options')).json();
     assert.deepEqual(meta.months, ['2026-03', '2026-04']);
-    for (const month of meta.months) for (const [region, count] of [['고성군', 1], ['인제군', 1], ['영월군', 2], ['평창군', 2]]) {
+    for (const month of meta.months) for (const [region, count] of [['고성군', 3], ['인제군', 3], ['영월군', 3], ['평창군', 3]]) {
       const date = month + '-15';
       const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date, theme:'all'}));
       assert.equal(response.status, 200);
@@ -117,4 +117,23 @@ test('TourAPI success is normalized and key never returned; upstream failure is 
     assert.equal(response.status,502);
     assert.ok(!(await response.text()).includes(key));
   },{apiKey:key,fetchImpl:async()=>{throw new Error(key);}});
+});
+
+
+test('2027 dates reuse 2026 analysis but closures follow actual travel weekday', async()=>{
+  await withApp(async base=>{
+    const get=async date=>(await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date,theme:'all'}))).json();
+    const old=await get('2026-03-15');
+    const next=await get('2027-03-15');
+    assert.equal(next.date,'2027-03-15');assert.equal(next.month,'2026-03');
+    assert.deepEqual(next.courses.map(c=>[c.id,c.score]),old.courses.map(c=>[c.id,c.score]));
+    for(const c of next.courses){
+      for(const s of c.stops)assert.equal(s.closedOnDate,s.closedWeekdays.includes('월'));
+      const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(c.id)+'?date=2027-03-15')).json();
+      assert.deepEqual(detail,c);
+    }
+    assert.equal((await get('2027-04-30')).month,'2026-04');
+    for(const date of ['2027-02-28','2027-05-01','2027-04-31','2028-03-15'])
+      assert.equal((await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date}))).status,400);
+  });
 });

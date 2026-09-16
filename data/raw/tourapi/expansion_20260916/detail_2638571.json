@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2638571"
+  },
+  "fetched_at": "2026-09-16T10:44:43Z",
+  "items": [
+    {
+      "contentid": "2638571",
+      "contenttypeid": "12",
+      "title": "추암 출렁다리",
+      "createdtime": "20191125225343",
+      "modifiedtime": "20250318184026",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"https://www.dh.go.kr/tour/selectTourCntntsWebView.do?key=1620&ctgryNo=4&tourNo=69\"target=\"_blank\" title=\"새창: 동해 문화관광\">http://www.dh.go.kr/tour/</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/46/3345046_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/46/3345046_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE01",
+      "lclsSystm3": "VE010300",
+      "cat1": "A02",
+      "cat2": "A0205",
+      "cat3": "A02050100",
+      "addr1": "강원특별자치도 동해시 촛대바위길 28",
+      "addr2": "(추암동)",
+      "zipcode": "25790",
+      "mapx": "129.1589405415",
+      "mapy": "37.4770166205",
+      "mlevel": "6",
+      "overview": "일출로 유명한 추암 촛대바위가 있는 추암해변에 2019년 6월 새로이 신설된 72m 길이의 해상 출렁다리로 국내에서는 유일하게 바다 위에 지어진 출렁다리다. 추암의 절경을 배경으로 멋진 사진을 찍을 수 있는 곳이다. 다리 위에서 바라보는 항구와 해수욕장, 갯바위들의 풍경을 한눈에 담을 수 있다. 악천후(강우, 강설, 강풍 등) 시 입장이 통제될 수 있다."
+    }
+  ]
+}

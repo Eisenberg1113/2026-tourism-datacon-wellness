@@ -3,13 +3,12 @@ M5-2. 대표 추천 코스 생성
 
 attraction_scores.csv를 기반으로, 지역별·월별 당일치기 코스를 조합한다.
 
-조합 방식 (그리디):
-1) 해당 지역·월에서 웰니스 점수가 높은 관광지를 앵커(첫 방문지)로 선택
-2) 앵커에서 이동거리 제약을 지키면서, 남은 후보 중 total_score가 가장 높은 곳을 순차 추가
-3) 코스 전체 이동거리가 상한을 넘지 않도록 제한
-4) 이미 다른 코스에 쓰인 앵커는 재사용하지 않아 코스 간 다양성 확보
-
-⚠ 그리디 방식이라 "최적 코스"는 아닙니다. 코스 품질은 M7 검수 단계에서 팀이 확인해야 합니다.
+조합 방식:
+웰니스 시작점을 우선 분산하고, 3곳 조합을 탐색한다.
+숙박·여행코스는 제외하며 코스 간 공유 방문지는 최대 1곳이다.
+동일 방문지 조합은 순서가 달라도 중복으로 처리한다.
+지역·월별 최대 3개, 연속 구간 직선거리 합계 40km 이하를 유지한다.
+전역 최적화나 실제 도로 경로 계산은 아니다.
 
 산출물:
 - output/recommended_courses.csv  (코스별 방문지 목록, 긴 형식)
@@ -20,7 +19,7 @@ import pandas as pd
 from scoring_config import (
     DISTANCES_CSV, OUTPUT_DIR, TARGET_MONTHS,
     COURSE_STOPS, COURSE_MAX_TOTAL_DISTANCE_KM, COURSES_PER_REGION,
-    COURSE_EXCLUDED_CATEGORIES, COURSE_EXCLUDED_NAME_KEYWORDS,
+    COURSE_EXCLUDED_CATEGORIES,
 )
 
 
@@ -37,40 +36,58 @@ def get_distance(lookup, a, b):
     return lookup.get((a, b))
 
 
-def build_course(anchor, candidates, lookup, exclude_ids=None):
-    """앵커에서 시작해 거리 제약 안에서 점수 높은 곳을 순차 추가.
-    exclude_ids: 이미 다른 코스에서 사용해 이번 코스에서는 제외할 관광지들."""
-    exclude_ids = exclude_ids or set()
-    course = [anchor]
-    total_distance = 0.0
-    used_ids = {anchor["content_id"]}
+def select_courses(candidates, lookup):
+    """3곳 조합 탐색 후 시작점 분산, 코스 간 공유 방문지 최대 1곳."""
+    candidates = sorted(
+        (c for c in candidates if c['category_name'] not in COURSE_EXCLUDED_CATEGORIES),
+        key=lambda c: (-c['total_score'], c['content_id']))
+    anchors = [c for c in candidates if c.get('final_wellness_flag') == 'Y']
+    anchors = anchors or candidates
+    selected, signatures, used_anchors = [], set(), set()
 
-    while len(course) < COURSE_STOPS:
-        last_id = course[-1]["content_id"]
-        best = None
-        best_dist = None
+    def best_for(anchor):
+        # 이전 선택과의 중복을 먼저 제거해 고득점 중복 후보가 탐색을 막지 않도록 한다.
+        best, best_key = None, None
+        for second in candidates:
+            if second['content_id'] == anchor['content_id']:
+                continue
+            d1 = get_distance(lookup, anchor['content_id'], second['content_id'])
+            if d1 is None or d1 > COURSE_MAX_TOTAL_DISTANCE_KM:
+                continue
+            for third in candidates:
+                ids = frozenset(c['content_id'] for c in (anchor, second, third))
+                if len(ids) != 3 or ids in signatures:
+                    continue
+                if any(len(ids & old) > 1 for old in signatures):
+                    continue
+                d2 = get_distance(lookup, second['content_id'], third['content_id'])
+                if d2 is None or d1 + d2 > COURSE_MAX_TOTAL_DISTANCE_KM:
+                    continue
+                course = [anchor, second, third]
+                # 다른 웰니스 시작점을 한 코스에서 소진하지 않도록 보조 방문지는 일반 장소 우선.
+                key = (-sum(c.get('final_wellness_flag') == 'Y' for c in course[1:]),
+                       sum(c['total_score'] for c in course), -(d1+d2))
+                if best_key is None or key > best_key:
+                    best, best_key = (course, round(d1+d2, 2)), key
+        return best
 
-        for cand in candidates:
-            cid = cand["content_id"]
-            if cid in used_ids or cid in exclude_ids:
-                continue
-            d = get_distance(lookup, last_id, cid)
-            if d is None:
-                continue
-            if total_distance + d > COURSE_MAX_TOTAL_DISTANCE_KM:
-                continue
-            # candidates는 이미 total_score 내림차순 -> 조건 맞는 첫 항목이 최고점
-            best, best_dist = cand, d
+    while len(selected) < COURSES_PER_REGION:
+        found = None
+        # 아직 사용하지 않은 시작점 우선. 부족하면 같은 시작점의 다른 조합 허용.
+        for pool in ([a for a in anchors if a['content_id'] not in used_anchors],
+                     [a for a in anchors if a['content_id'] in used_anchors]):
+            for anchor in pool:
+                found = best_for(anchor)
+                if found:
+                    break
+            if found:
+                break
+        if not found:
             break
-
-        if best is None:
-            break  # 더 이상 추가할 수 있는 곳이 없음
-
-        course.append(best)
-        total_distance += best_dist
-        used_ids.add(best["content_id"])
-
-    return course, round(total_distance, 2)
+        selected.append(found)
+        signatures.add(frozenset(c['content_id'] for c in found[0]))
+        used_anchors.add(found[0][0]['content_id'])
+    return selected
 
 
 def main():
@@ -79,46 +96,19 @@ def main():
 
     course_rows = []
     summary_rows = []
-    course_seq = 0
 
     for month in TARGET_MONTHS:
         for region, g in scores[scores["month"] == month].groupby("region"):
             # 코스 방문지로 부적합한 카테고리 제외 (기본: 숙박)
             if COURSE_EXCLUDED_CATEGORIES:
                 g = g[~g["category_name"].isin(COURSE_EXCLUDED_CATEGORIES)]
-            # 카테고리가 숙박이 아니어도 이름에 숙박/체류 시설 키워드가 있으면 제외
-            if COURSE_EXCLUDED_NAME_KEYWORDS:
-                pattern = "|".join(COURSE_EXCLUDED_NAME_KEYWORDS)
-                g = g[~g["name"].str.contains(pattern, regex=True, na=False)]
             g = g.sort_values("total_score", ascending=False)
             candidates = g.to_dict("records")
 
-            # 앵커 후보: 웰니스로 인정된 곳 우선 (없으면 점수 상위)
-            wellness_anchors = [c for c in candidates if c.get("final_wellness_flag") == "Y"]
-            anchor_pool = wellness_anchors if wellness_anchors else candidates
-
-            used_anchor_ids = set()
-            # 코스 간 중복을 막기 위해, 이미 코스에 포함된 관광지는 다음 코스에서 제외
-            already_in_courses = set()
-            made = 0
-            for anchor in anchor_pool:
-                if made >= COURSES_PER_REGION:
-                    break
-                if anchor["content_id"] in used_anchor_ids or anchor["content_id"] in already_in_courses:
-                    continue
-
-                course, total_distance = build_course(
-                    anchor, candidates, lookup, exclude_ids=already_in_courses
-                )
-                if len(course) < 2:
-                    continue  # 코스로 성립 안 함
-
-                course_seq += 1
-                course_id = f"{region}-{month}-{made+1}"
-                used_anchor_ids.add(anchor["content_id"])
-                already_in_courses.update(c["content_id"] for c in course)
-                made += 1
-
+            selected = select_courses(candidates, lookup)
+            for made, (course, total_distance) in enumerate(selected, 1):
+                anchor = course[0]
+                course_id = f"{region}-{month}-{made}"
                 avg_score = round(sum(c["total_score"] for c in course) / len(course), 2)
                 has_indoor = any(c["final_indoor_outdoor"] == "실내" for c in course)
                 has_outdoor = any(c["final_indoor_outdoor"] == "실외" for c in course)
@@ -161,7 +151,7 @@ def main():
     courses_df.to_csv(OUTPUT_DIR / "recommended_courses.csv", index=False, encoding="utf-8-sig")
     summary_df.to_csv(OUTPUT_DIR / "recommended_courses_summary.csv", index=False, encoding="utf-8-sig")
 
-    print(f"생성된 코스: {len(summary_df)}개 (목표: 10~15개)")
+    print(f"생성된 코스: {len(summary_df)}개 (지역·월별 최대 3개)")
     print(f"저장 완료: {OUTPUT_DIR / 'recommended_courses.csv'}")
     print(f"저장 완료: {OUTPUT_DIR / 'recommended_courses_summary.csv'}")
 

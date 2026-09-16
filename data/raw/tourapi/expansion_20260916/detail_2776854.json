@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2776854"
+  },
+  "fetched_at": "2026-09-16T10:48:37Z",
+  "items": [
+    {
+      "contentid": "2776854",
+      "contenttypeid": "38",
+      "title": "묵호항 활·선어판매센터",
+      "createdtime": "20211122183207",
+      "modifiedtime": "20250328113816",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"http://www.dhsuhyup.co.kr/bizdemo90306/menu04/menu04_cont05.php?sub=45\" target=\"_blank\" title=\"새창 : 동해시 수협으로 이동\">http://www.dhsuhyup.co.kr</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/21/3448321_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/21/3448321_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "SH",
+      "lclsSystm2": "SH05",
+      "lclsSystm3": "SH050200",
+      "cat1": "A04",
+      "cat2": "A0401",
+      "cat3": "A04010600",
+      "addr1": "강원특별자치도 동해시 묵호진동",
+      "addr2": "95-51",
+      "zipcode": "25718",
+      "mapx": "129.1139283754",
+      "mapy": "37.5519515485",
+      "mlevel": "6",
+      "overview": "1994년부터 운영되어 왔으나, 2010년 기존의 낡고 지저분한 시설을 철거하고, 현대적이고 위생적인 시설로 신축하여, 활어 24개와 선어 48개 점포가 운영 중이다. 방문객들이 편리하게 수산물을 구입할 수 있도록 대형 주차장도 마련되어 있다. 청정 동해 바다에서 잡아 온 신선한 자연산 수산물만 취급하고 있어 다른 지역의 수산물보다 싼값에 맛있는 회를 맛볼 수 있다. 판매되는 수산물도 오징어, 가자미, 문어, 대게 등 사계절 다양한 종류를 접할 수 있다. 구입한 횟감은 활어판매센터 내에서 회로 썰어서 인근 식당에 초장과 채소 등 재료 값을 내면 바로 먹을 수 있다."
+    }
+  ]
+}

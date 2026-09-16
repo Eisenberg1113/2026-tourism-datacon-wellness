@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2714695"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "2714695",
+      "contenttypeid": "12",
+      "title": "천곡항",
+      "createdtime": "20210428014334",
+      "modifiedtime": "20260313142523",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://www.dh.go.kr/tour",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/79/3517379_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/79/3517379_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA02",
+      "lclsSystm3": "NA020700",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 천곡동",
+      "addr2": "8-17",
+      "zipcode": "25753",
+      "mapx": "129.12365611360508",
+      "mapy": "37.52601985422731",
+      "mlevel": "6",
+      "overview": "동해 시청과 시내와 도보로 25분, 차량으로 15분 정도 거리에 위치한 천곡항은 작지만 아름다운 해변 풍경을 가진 동해의 항구이다. 동해의 수많은 해수욕장과 항구와 달리 정말 소박하고 자그마한 천곡항과 그 해안가는 색다른 경험을 제공한다. 아담한 항구이지만 찾아오는 관광객과 현지인을 비롯한 낚시꾼들이 많이 찾는 명소이다."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "129000"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "129000",
+      "contenttypeid": "12",
+      "title": "추암 촛대바위",
+      "createdtime": "20060615090000",
+      "modifiedtime": "20250711142652",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"https://www.dh.go.kr/tour/contents.do?key=1122\" target=\"_blank\" title=\"새창 : 동해시 문화관광 홈페이지로 이동\">https://www.dh.go.kr/tour</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/83/2921483_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/83/2921483_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA03",
+      "lclsSystm3": "NA030300",
+      "cat1": "A01",
+      "cat2": "A0102",
+      "cat3": "A01020200",
+      "addr1": "강원특별자치도 동해시 추암동",
+      "addr2": "산 69",
+      "zipcode": "25790",
+      "mapx": "129.1602292408",
+      "mapy": "37.4794524764",
+      "mlevel": "6",
+      "overview": "동해시의 명소 추암 촛대바위는 수중의 기암괴석이 바다를 배경으로 함께 어울려 빚어내는 비경으로 감탄을 자아내는 장소다. 촛대처럼 생긴 기이하고 절묘한 모습의 바위가 무리를 이루며 하늘을 찌를 듯 솟아오른 모습은 가히 장관이다. 촛대바위와 주변 기암괴석군을 둘러싼 바다는 수시로 그 모습을 바꾼다. 파도 거친 날에는 흰 거품에 가려지며 승천하는 용의 모습을 닮기도 하고 파도 잔잔한 날에는 깊은 호수와 같은 느낌을 주기도 한다. 이곳 해돋이는 워낙 유명해 많은 여행객들과 사진작가들로  붐비는 곳이기도 하다. 우암 송시열도 이곳을 둘러보고는 발길을 떼지 못했다는 말이 전해지는 곳이다. 촛대바위, 형제바위의 일출은 애국가 첫 소절의 배경화면으로도 자주 나온 곳이다."
+    }
+  ]
+}

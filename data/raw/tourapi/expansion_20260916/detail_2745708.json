@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2745708"
+  },
+  "fetched_at": "2026-09-16T10:44:51Z",
+  "items": [
+    {
+      "contentid": "2745708",
+      "contenttypeid": "28",
+      "title": "망상오토캠핑리조트",
+      "createdtime": "20210916014155",
+      "modifiedtime": "20250826164556",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"http://www.campingkorea.or.kr/\" target=\"_blank\" title=\"새창 : 망상오토캠핑리조트 홈페이지로 이동\">http://www.campingkorea.or.kr/</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/89/2746489_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/89/2746489_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "AC",
+      "lclsSystm2": "AC05",
+      "lclsSystm3": "AC050200",
+      "cat1": "A03",
+      "cat2": "A0302",
+      "cat3": "A03021700",
+      "addr1": "강원특별자치도 동해시 동해대로 6370 (망상동)",
+      "addr2": "",
+      "zipcode": "25700",
+      "mapx": "129.0807743597",
+      "mapy": "37.5983872102",
+      "mlevel": "6",
+      "overview": "동해 망상오토캠핑리조트는 가곡해수욕장 바로 앞에 터를 잡아 아름다운 바다의 풍광을 만끽할 수 있다. 오토캠핑장 44면, 카라반 19대를 갖췄으며 오토캠핑장의 경우 전기와 화로 사용이 가능하다. 카라반은 2인용 2종류, 4인용 3종류를 마련했는데 2인용 A형은 내부에 화장실과 샤워실이 없어 다른 카라반에 비해 저렴한 편이다. 나머지는 모양과 크기에 차이가 있으며 내부에 침대, 냉난방기, 개수대, 냉장고, 전자레인지, TV, 취사도구, 식기류, 화장실, 샤워실 등을 갖추고 있다. 부대시설로는 카페를 비롯해 캐빈하우스, 훼밀리롯지, 전통한옥 등의 숙소가 있다."
+    }
+  ]
+}

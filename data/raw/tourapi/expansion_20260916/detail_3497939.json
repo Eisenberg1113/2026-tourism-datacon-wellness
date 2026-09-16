@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "3497939"
+  },
+  "fetched_at": "2026-09-16T10:44:47Z",
+  "items": [
+    {
+      "contentid": "3497939",
+      "contenttypeid": "14",
+      "title": "연필뮤지엄",
+      "createdtime": "20250613152542",
+      "modifiedtime": "20260309134001",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://www.pencilmuseum.co.kr/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/33/3497933_image2_1.JPG",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/33/3497933_image3_1.JPG",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE07",
+      "lclsSystm3": "VE070300",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 발한로 183-6 (발한동)",
+      "addr2": "",
+      "zipcode": "25721",
+      "mapx": "129.10629595925664",
+      "mapy": "37.54749268957238",
+      "mlevel": "6",
+      "overview": "연필뮤지엄은 강원특별자치도 동해시 발한동에 위치한 국내 최초의 연필박물관이다. 이 박물관은 전 세계 100여 개국에서 수집한 3,000여 종의 다양한 연필을 전시하고 있으며, 연필의 탄생과 역사, 예술연필, 캐릭터 연필 등 여러 테마로 구성된 전시 공간을 갖추고 있다. 관람객들은 실제로 연필을 만지고 써볼 수 있는 체험 공간에서 다양한 경험을 할 수 있으며, 월트디즈니 캐릭터 연필, 세계 유명 미술관의 디자인 연필, 명사들이 사용한 연필 등 독특한 컬렉션도 감상할 수 있다. 4층에는 아트숍과 카페가 마련되어 있어, 동해 바다를 바라보며 휴식을 즐기기에 좋다."
+    }
+  ]
+}

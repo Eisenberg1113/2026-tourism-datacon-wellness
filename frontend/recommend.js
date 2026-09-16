@@ -38,6 +38,10 @@ async function init(){
   }catch(e){$('status').textContent=errorMessage(e);$('retry-options').hidden=false;}
 }
 $('retry-options').addEventListener('click',init);
+$('date').addEventListener('input',()=>{
+  const value=$('date').value;
+  $('date').setCustomValidity(value&&!/^202[67]-(03|04)-/.test(value)?'2026년 또는 2027년의 3~4월을 선택해 주세요.':'');
+});
 $('search-form').addEventListener('submit',event=>{
   event.preventDefault();search(new URLSearchParams(new FormData(event.currentTarget)),{push:true,focus:true});
 });

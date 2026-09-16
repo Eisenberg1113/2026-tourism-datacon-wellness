@@ -1,0 +1,84 @@
+{
+  "강릉시": {
+    "total": 240,
+    "matching": {
+      "review_name": 39,
+      "matched_exact": 108,
+      "unmatched": 72,
+      "matched_alias": 14,
+      "matched_beach_synonym": 5,
+      "ambiguous": 2
+    },
+    "roles": {
+      "excluded_source_accommodation_or_transport": 19,
+      "support_shopping": 6,
+      "support_food": 50,
+      "support_sightseeing": 36,
+      "pending_identity_review": 94,
+      "project_nature_relaxation": 19,
+      "excluded_course_type": 12,
+      "project_wellness_core": 4
+    }
+  },
+  "속초시": {
+    "total": 231,
+    "matching": {
+      "unmatched": 114,
+      "matched_exact": 75,
+      "review_name": 30,
+      "matched_alias": 10,
+      "matched_beach_synonym": 2
+    },
+    "roles": {
+      "excluded_source_accommodation_or_transport": 50,
+      "excluded_course_type": 11,
+      "support_food": 40,
+      "pending_identity_review": 92,
+      "support_sightseeing": 24,
+      "project_wellness_core": 6,
+      "hold_source_operating_warning": 2,
+      "support_shopping": 3,
+      "project_nature_relaxation": 3
+    }
+  },
+  "양양군": {
+    "total": 228,
+    "matching": {
+      "matched_exact": 67,
+      "unmatched": 110,
+      "matched_beach_synonym": 6,
+      "matched_alias": 11,
+      "review_name": 34
+    },
+    "roles": {
+      "support_sightseeing": 23,
+      "pending_identity_review": 107,
+      "project_nature_relaxation": 14,
+      "support_food": 31,
+      "excluded_course_type": 9,
+      "excluded_source_accommodation_or_transport": 37,
+      "project_wellness_core": 6,
+      "support_shopping": 1
+    }
+  },
+  "동해시": {
+    "total": 232,
+    "matching": {
+      "matched_alias": 10,
+      "unmatched": 167,
+      "review_name": 13,
+      "matched_exact": 41,
+      "matched_beach_synonym": 1
+    },
+    "roles": {
+      "support_sightseeing": 22,
+      "excluded_source_accommodation_or_transport": 51,
+      "pending_identity_review": 129,
+      "support_food": 15,
+      "project_nature_relaxation": 9,
+      "excluded_course_type": 2,
+      "project_wellness_core": 1,
+      "support_shopping": 3
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2714641"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "2714641",
+      "contenttypeid": "12",
+      "title": "감추해변",
+      "createdtime": "20210427195029",
+      "modifiedtime": "20260317101258",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://www.dh.go.kr/tour/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/23/3517423_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/23/3517423_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA02",
+      "lclsSystm3": "NA020900",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 해안로 120",
+      "addr2": "(용정동)",
+      "zipcode": "25779",
+      "mapx": "129.12675391491",
+      "mapy": "37.5147300379022",
+      "mlevel": "6",
+      "overview": "감추해변은 동해시의 중심 위치에 있는 천곡동과 가까운 곳에 위치하여 교통이 편리하다. 주변에 좁고 긴 300여 m의 백사장이 있어 조용한 분위기 속에서 여행을 즐길 수 있다. 갯바위와 함께 울창한 송림이 둘러싼 이 해변에서는 바다낚시도 즐길 수 있어 싱싱하고 청정한 활어회를 맛볼 수 있다. 감추해변 인근에는 감추사라는 사찰이 있어 함께 관광을 즐길 수 있다."
+    }
+  ]
+}
