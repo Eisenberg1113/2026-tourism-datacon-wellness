@@ -1,7 +1,7 @@
 """
 M5. 날씨 적합도 지표용 데이터 수집
 
-4개 지역(인제·고성·영월·평창) x 12개월(2025-07~2026-06) x 4개 기상 항목(기온/강수/바람/구름)
+8개 지역 x 12개월(2025-07~2026-06) x 4개 기상 항목(기온/강수/바람/구름)
 각 지역 대표좌표에서 가장 가까운 관측지점의 월자료를 수집한다.
 
 산출물: output/weather_temperature.csv, weather_precipitation.csv, weather_wind.csv, weather_cloud.csv

@@ -11,21 +11,21 @@ M4-2. 현지인·외지인 차이 분석
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import DATA_XLSX, CHART_DIR, ROOT_DIR
+from config import LOCAL_NONLOCAL_CSV, CHART_DIR, ROOT_DIR
 
 
 def main():
-    ln = pd.read_excel(DATA_XLSX, sheet_name="Local_Nonlocal")
+    ln = pd.read_csv(LOCAL_NONLOCAL_CSV)
     ln["diff"] = ln["nonlocal_search_share_pct"] - ln["local_search_share_pct"]
 
-    # 4개 지역 평균으로 업종별 차이 산출
+    # 8개 지역 평균으로 업종별 차이 산출
     diff_avg = ln.groupby("industry_category")["diff"].mean().sort_values(ascending=False)
 
     fig, ax = plt.subplots(figsize=(10, 6))
     colors = ["#2563eb" if v >= 0 else "#dc2626" for v in diff_avg.values]
     ax.barh(diff_avg.index[::-1], diff_avg.values[::-1], color=colors[::-1])
     ax.axvline(0, color="black", linewidth=0.8)
-    ax.set_title("업종별 현지인 대비 외지인 검색 선호도 차이 (4개 지역 평균)", fontsize=13, pad=12)
+    ax.set_title("업종별 현지인 대비 외지인 검색 선호도 차이 (8개 지역 평균)", fontsize=13, pad=12)
     ax.set_xlabel("차이(%p) = 외지인 비중 - 현지인 비중  (양수=외지인이 더 선호)")
     fig.tight_layout()
     out_path = CHART_DIR / "local_nonlocal_diff.png"
@@ -34,7 +34,7 @@ def main():
     print(f"저장 완료: {out_path}")
 
     lines = ["# 현지인·외지인 차이 분석 (M4)\n"]
-    lines.append("업종별 (외지인 검색비중 - 현지인 검색비중) 4개 지역 평균, 내림차순:\n")
+    lines.append("업종별 (외지인 검색비중 - 현지인 검색비중) 8개 지역 평균, 내림차순:\n")
     lines.append("| 업종 | 차이(%p) | 해석 |")
     lines.append("|---|---|---|")
     for category, diff in diff_avg.items():

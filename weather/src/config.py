@@ -16,7 +16,7 @@ if not AUTH_KEY:
 BASE_URL = "https://apihub.kma.go.kr/api/typ01/url"
 REQUEST_DELAY_SEC = 0.4
 
-# 4개 지역 대표 좌표
+# 8개 지역 대표 좌표
 # ⚠ 임의로 추정한 좌표가 아니라, 이미 수집해둔 Attractions 테이블의 관광지 좌표 평균값을 사용
 #   (좌표 오류 1건은 이미 제외하고 계산됨 - scoring/output/coordinate_anomalies.csv 참고)
 REGION_COORDS = {
@@ -24,6 +24,10 @@ REGION_COORDS = {
     "고성군": (38.3475, 128.4925),
     "영월군": (37.2207, 128.4417),
     "평창군": (37.5791, 128.4783),
+    "강릉시": (37.7791, 128.9119),
+    "속초시": (38.1982, 128.5653),
+    "양양군": (38.0592, 128.6610),
+    "동해시": (37.5305, 129.1056),
 }
 
 # 수집 대상 월 (Monthly_Visitors와 동일 기간)

@@ -1,7 +1,7 @@
 """
 M7. 휴무일 검증
 
-18개 대표 코스에 포함된 관광지들의 closed_days를 분석해서:
+48개 대표 코스에 포함된 관광지들의 closed_days를 분석해서:
 1) 계절성 휴무(봄철 입산통제 등)가 3~4월과 겹치는 "심각한" 경우 - 코스에서 빼야 함
 2) 매주 정기휴무 - 어떤 요일에 방문하면 문 닫는지 표시 (코스 자체는 유효, 방문일 주의만 필요)
 3) 전화 문의/기타 - 자동 판단 불가, 사람이 직접 읽어야 함
@@ -16,7 +16,7 @@ from datetime import date
 
 import pandas as pd
 
-from scoring_config import DATA_XLSX, OUTPUT_DIR
+from scoring_config import ATTRACTIONS_CSV, OUTPUT_DIR
 
 DEMO_DATE = date(2026, 3, 15)  # M6 데모 기본 날짜
 WEEKDAY_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
@@ -52,7 +52,7 @@ def parse_closure(text):
 
 
 def main():
-    attr = pd.read_excel(DATA_XLSX, sheet_name="Attractions")
+    attr = pd.read_csv(ATTRACTIONS_CSV, dtype={"content_id": str})
     attr["content_id"] = attr["content_id"].astype(str)
 
     courses_path = OUTPUT_DIR / "recommended_courses.csv"
