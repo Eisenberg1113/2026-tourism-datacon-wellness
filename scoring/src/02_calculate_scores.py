@@ -11,7 +11,7 @@ import math
 import pandas as pd
 
 from scoring_config import (
-    DATA_XLSX, WEATHER_SUMMARY, DISTANCES_CSV, OUTPUT_DIR, WEIGHTS,
+    ATTRACTIONS_CSV, MONTHLY_VISITORS_CSV, WEATHER_SUMMARY, DISTANCES_CSV, OUTPUT_DIR, WEIGHTS,
     WELLNESS_SCORES, IDEAL_TEMP_C, TEMP_PENALTY_PER_DEGREE, WEATHER_SUB_WEIGHTS,
     INDOOR_WEATHER_SENSITIVITY, MIXED_WEATHER_SENSITIVITY, OUTDOOR_WEATHER_SENSITIVITY,
     LOCAL_LINK_RADIUS_KM, LOCAL_LINK_FULL_SCORE_COUNT, TARGET_MONTHS,
@@ -41,7 +41,7 @@ def score_wellness(row):
 
 def build_off_season_scores():
     """2) 저혼잡·비수기 - 지역 내 월별 방문자 수를 역방향 정규화."""
-    visitors = pd.read_excel(DATA_XLSX, sheet_name="Monthly_Visitors")
+    visitors = pd.read_csv(MONTHLY_VISITORS_CSV)
     parts = []
     for region, g in visitors.groupby("region"):
         g = g.copy()
@@ -124,7 +124,7 @@ def build_local_link_scores(attr):
 
 
 def main():
-    attr = pd.read_excel(DATA_XLSX, sheet_name="Attractions")
+    attr = pd.read_csv(ATTRACTIONS_CSV, dtype={"content_id": str})
     attr["content_id"] = attr["content_id"].astype(str)
 
     # 좌표 오류/결측 제외 (M5 거리 기반 지표를 쓰려면 좌표가 필요)

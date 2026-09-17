@@ -33,11 +33,13 @@ class CourseTests(unittest.TestCase):
                          category_name='레포츠',final_wellness_flag='Y'))
         rows.append(dict(content_id='resort',name='테스트 리조트',total_score=996,
                          category_name='관광지',final_wellness_flag='Y'))
+        rows.append(dict(content_id='solbeach',name='쏠비치 양양 오션플레이',total_score=995,
+                         category_name='관광지',final_wellness_flag='Y'))
         for row in rows:
             row.setdefault('name',f"장소 {row['content_id']}")
         result=builder.select_courses(rows,self.distances(rows))
         self.assertEqual([c[0]['content_id'] for c,_ in result],['0','1','2'])
-        excluded={'excluded','camping','camp','resort'}
+        excluded={'excluded','camping','camp','resort','solbeach'}
         self.assertTrue(all(x['content_id'] not in excluded for c,_ in result for x in c))
 
     def test_distance_and_missing_edges(self):

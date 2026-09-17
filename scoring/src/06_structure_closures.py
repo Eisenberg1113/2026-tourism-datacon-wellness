@@ -23,7 +23,7 @@ import re
 
 import pandas as pd
 
-from scoring_config import DATA_XLSX, OUTPUT_DIR
+from scoring_config import ATTRACTIONS_CSV, OUTPUT_DIR
 
 WEEKDAY_MAP = {"월": "월", "화": "화", "수": "수", "목": "목", "금": "금", "토": "토", "일": "일"}
 # 진짜 "조건부 예외"만 걸러냄 (예: 공휴일엔 정상영업, 특정 시즌엔 무휴 등 - 요일휴무가 항상 적용되지 않는 경우)
@@ -58,7 +58,7 @@ def classify(text):
 
 
 def main():
-    attr = pd.read_excel(DATA_XLSX, sheet_name="Attractions")
+    attr = pd.read_csv(ATTRACTIONS_CSV, dtype={"content_id": str})
     attr["content_id"] = attr["content_id"].astype(str)
 
     result = {}

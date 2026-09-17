@@ -3,7 +3,7 @@ let sequence=0;
 let pendingRegions=[];
 function regionNotice(){
   const preparing=pendingRegions.includes($('region').value);
-  $('region-help').textContent=preparing?`${$('region').value}은 추천 코스를 준비 중입니다. 현재는 기존 4개 지역의 코스를 이용할 수 있어요.`:'선택한 지역의 추천 코스를 찾아보세요.';
+  $('region-help').textContent=preparing?`${$('region').value}은 추천 코스를 준비 중입니다.`:'선택한 지역의 추천 코스를 찾아보세요.';
 }
 
 function closureBadge(label='방문일 휴무 주의'){

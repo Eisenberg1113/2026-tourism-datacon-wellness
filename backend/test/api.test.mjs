@@ -19,17 +19,18 @@ test('every homepage slide is served as an image, including the replacement PNG'
   });
 });
 
-test('eight regions are selectable and expansion regions report preparing without invented courses',async()=>{
+test('all eight reviewed regions provide generated courses',async()=>{
   await withApp(async base=>{
     const options=await (await fetch(base+'/api/options')).json();
     assert.equal(options.regions.length,8);
-    assert.deepEqual(options.pendingRegions,['강릉시','속초시','양양군','동해시']);
-    for(const region of options.pendingRegions){
+    assert.deepEqual(options.pendingRegions,[]);
+    for(const region of options.regions){
       const response=await fetch(base+'/api/recommendations?'+new URLSearchParams({region,date:'2027-03-15',theme:'all'}));
       assert.equal(response.status,200);
       const result=await response.json();
-      assert.equal(result.availability,'preparing');assert.equal(result.month,null);
-      assert.deepEqual(result.courses,[]);assert.ok(result.notice.includes(region));
+      assert.equal(result.basis,'historical-analysis');
+      assert.equal(result.month,'2026-03');
+      assert.equal(result.courses.length,3);
     }
   });
 });
@@ -45,7 +46,7 @@ test('real data: region and month filter preserves existing course count and ord
   await withApp(async base => {
     const meta = await (await fetch(base + '/api/options')).json();
     assert.deepEqual(meta.months, ['2026-03', '2026-04']);
-    for (const month of meta.months) for (const [region, count] of [['고성군', 3], ['인제군', 3], ['영월군', 3], ['평창군', 3]]) {
+    for (const month of meta.months) for (const [region, count] of meta.regions.map(region=>[region,3])) {
       const date = month + '-15';
       const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date, theme:'all'}));
       assert.equal(response.status, 200);
@@ -62,7 +63,7 @@ test('real data: region and month filter preserves existing course count and ord
           assert.ok(Number.isFinite(stop.latitude));assert.ok(Number.isFinite(stop.longitude));
           assert.equal(typeof stop.closedOnDate, 'boolean');
           assert.ok(Array.isArray(stop.closedWeekdays));
-          assert.doesNotMatch(stop.name,/캠핑|캠프|글램핑|리조트|펜션|콘도/);
+          assert.doesNotMatch(stop.name,/캠핑|캠프|글램핑|리조트|쏠비치|펜션|콘도/);
         }
         const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id)+'?date='+encodeURIComponent(date))).json();
         assert.deepEqual(detail,course);

@@ -19,9 +19,10 @@ import math
 
 import pandas as pd
 
-DATA_XLSX = "../../강원_웰니스관광_분석용_정제데이터_검수반영.xlsx"
-OUTPUT_PATH = "../output/attraction_distances.csv"
-ANOMALY_PATH = "../output/coordinate_anomalies.csv"
+from scoring_config import ATTRACTIONS_CSV, OUTPUT_DIR
+
+OUTPUT_PATH = OUTPUT_DIR / "attraction_distances.csv"
+ANOMALY_PATH = OUTPUT_DIR / "coordinate_anomalies.csv"
 
 # 강원 지역 대략적 위경도 범위 (이 범위를 벗어나면 좌표 오류로 간주)
 GANGWON_LAT_RANGE = (36.5, 39.0)
@@ -41,7 +42,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 
 def main():
-    df = pd.read_excel(DATA_XLSX, sheet_name="Attractions")
+    df = pd.read_csv(ATTRACTIONS_CSV, dtype={"content_id": str})
     df = df.dropna(subset=["latitude", "longitude"])
     df = df[df["location_missing"] != True]  # noqa: E712 - 좌표 없는 건 제외
 

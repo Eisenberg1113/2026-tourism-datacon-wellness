@@ -14,12 +14,12 @@ M5-3. 추천 근거 문장 생성
 """
 import pandas as pd
 
-from scoring_config import OUTPUT_DIR, DATA_XLSX, WEIGHTS
+from scoring_config import ATTRACTIONS_CSV, MONTHLY_VISITORS_CSV, OUTPUT_DIR, WEIGHTS
 
 
 def load_visitor_context():
     """비수기 근거 문장에 쓸 실제 방문자 수치를 지역·월별로 준비."""
-    visitors = pd.read_excel(DATA_XLSX, sheet_name="Monthly_Visitors")
+    visitors = pd.read_csv(MONTHLY_VISITORS_CSV)
     ctx = {}
     for region, g in visitors.groupby("region"):
         g = g.sort_values("visitors")
@@ -171,7 +171,7 @@ def main():
     scores = pd.read_csv(OUTPUT_DIR / "attraction_scores.csv", dtype={"content_id": str})
 
     # 키워드 컬럼은 원본 워크북에서 가져와 병합 (근거 문장에 필요)
-    attr = pd.read_excel(DATA_XLSX, sheet_name="Attractions")
+    attr = pd.read_csv(ATTRACTIONS_CSV, dtype={"content_id": str})
     attr["content_id"] = attr["content_id"].astype(str)
     scores = scores.merge(
         attr[["content_id", "wellness_keyword_matched"]], on="content_id", how="left"

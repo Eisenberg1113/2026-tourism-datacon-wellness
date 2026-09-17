@@ -11,12 +11,15 @@ M4-1. 비수기 근거 분석
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import DATA_XLSX, CHART_DIR, REGION_ORDER, REGION_COLORS, MONTH_ORDER, ROOT_DIR
+from config import (
+    MONTHLY_VISITORS_CSV, NAVIGATION_MONTHLY_CSV, CHART_DIR,
+    REGION_ORDER, REGION_COLORS, MONTH_ORDER, COMMON_REGION_MIN, ROOT_DIR,
+)
 
 
 def load_data():
-    mv = pd.read_excel(DATA_XLSX, sheet_name="Monthly_Visitors")
-    nav = pd.read_excel(DATA_XLSX, sheet_name="Navigation_Monthly")
+    mv = pd.read_csv(MONTHLY_VISITORS_CSV)
+    nav = pd.read_csv(NAVIGATION_MONTHLY_CSV)
     nav_total = nav[nav["destination_type"] == "전체"].copy()
     return mv, nav_total
 
@@ -54,17 +57,17 @@ def summarize_low_months(df, value_col, label):
     # 몇 개 지역에서 공통으로 저조했는지 카운트
     from collections import Counter
     counter = Counter(all_low_months)
-    common = [m for m, c in counter.most_common() if c >= 3]
+    common = [m for m, c in counter.most_common() if c >= COMMON_REGION_MIN]
     lines.append("")
-    lines.append(f"**3개 지역 이상에서 공통으로 저조한 달**: {', '.join(common) if common else '없음'}")
+    lines.append(f"**{COMMON_REGION_MIN}개 지역 이상에서 공통으로 저조한 달**: {', '.join(common) if common else '없음'}")
     return "\n".join(lines)
 
 
 def main():
     mv, nav_total = load_data()
 
-    plot_trend(mv, "visitors", "4개 지역 월별 방문자 수 추이", "방문자 수(연인원)", "monthly_visitors_trend.png")
-    plot_trend(nav_total, "search_count", "4개 지역 월별 내비게이션 검색량 추이(전체)", "검색량(건)", "monthly_search_trend.png")
+    plot_trend(mv, "visitors", "8개 지역 월별 방문자 수 추이", "방문자 수(연인원)", "monthly_visitors_trend.png")
+    plot_trend(nav_total, "search_count", "8개 지역 월별 내비게이션 검색량 추이(전체)", "검색량(건)", "monthly_search_trend.png")
 
     report_lines = ["# 비수기 근거 분석 (M4)\n"]
     report_lines.append(summarize_low_months(mv, "visitors", "방문자 수"))

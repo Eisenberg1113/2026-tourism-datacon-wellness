@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = ROOT_DIR.parent
 DATA_XLSX = REPO_ROOT / "강원_웰니스관광_분석용_정제데이터_검수반영.xlsx"
+ATTRACTIONS_CSV = REPO_ROOT / "data" / "processed" / "attractions.csv"
+MONTHLY_VISITORS_CSV = REPO_ROOT / "data" / "processed" / "monthly_visitors.csv"
 WEATHER_SUMMARY = REPO_ROOT / "weather" / "output" / "weather_monthly_summary.csv"
 DISTANCES_CSV = ROOT_DIR / "output" / "attraction_distances.csv"
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -36,8 +38,9 @@ WELLNESS_SCORES = {
 }
 
 # ── 2) 저혼잡·비수기 점수 ──────────────────────────────
-# [근거 있음] M4 EDA 결과: 3월이 4개 지역 공통 최저, 4월도 3개 지역 이상 저조.
-#   지역별 예외 존재 - 평창은 겨울이 스키 성수기, 영월은 겨울도 비수기.
+# [근거 있음] 8개 지역 M4 EDA 결과: 3월은 방문자·검색량 모두 공통 저조,
+#   4월은 방문자 기준 5개 이상 지역에서 하위 3개월에 포함.
+#   지역별 예외가 있어 지역 내부 월별 정규화를 사용한다.
 #   -> 월별 방문자 수를 지역 내에서 min-max 정규화해 역방향 점수화 (데이터 기반, 임의값 없음)
 
 # ── 3) 날씨 적합도 점수 ────────────────────────────────
@@ -69,7 +72,8 @@ OUTDOOR_WEATHER_SENSITIVITY = 1.0  # 실외: 날씨 영향 100%
 #   실제 수집 결과 4개 지역 축제 데이터가 1건뿐이어서 축제 기반 점수화가 불가능.
 #   -> 대체안: "주변에 음식점이 얼마나 가까이 있는가"로 지역 연계성을 측정.
 #      (관광지 방문 시 지역 음식점 이용으로 이어지는 구조를 반영)
-#   M4 EDA에서 "음식 업종이 외지인 검색 비중 1위(+2.68%p)"로 나온 것과도 부합.
+#   8개 지역 M4 EDA에서 음식 업종의 외지인 검색 비중이 현지인보다 +0.75%p 높아
+#   관광 코스와 지역 음식점 연계를 보조하는 근거로 사용한다.
 LOCAL_LINK_RADIUS_KM = 5.0  # [임의 가정] 이 반경 내 음식점 수를 셈
 LOCAL_LINK_FULL_SCORE_COUNT = 10  # [임의 가정] 반경 내 음식점 10곳 이상이면 만점
 
@@ -83,7 +87,7 @@ COURSE_STOPS = 3               # [임의 가정] 당일치기 기준 한 코스�
 #     (초기값 60 -> 당일치기에 부담스러운 코스가 생겨 40으로 하향)
 COURSE_MAX_TOTAL_DISTANCE_KM = 40
 
-COURSES_PER_REGION = 3         # 지역당 생성할 코스 수 (4지역 x 3 = 12개, 목표 10~15개에 부합)
+COURSES_PER_REGION = 3         # 지역·월별 생성할 코스 수
 
 # [임의 가정] 코스 방문지에서 제외할 카테고리.
 #   숙박은 "머무는 곳"이지 당일치기 코스에서 "들르는 곳"이 아니라고 판단해 제외.
@@ -92,7 +96,7 @@ COURSE_EXCLUDED_CATEGORIES = ["숙박", "여행코스"]
 
 # TourAPI category alone does not reliably identify accommodation-like places.
 # Keep name-based exclusions explicit so day-trip courses cannot reintroduce them.
-COURSE_EXCLUDED_NAME_KEYWORDS = ["캠핑", "캠프", "글램핑", "리조트", "펜션", "콘도"]
+COURSE_EXCLUDED_NAME_KEYWORDS = ["캠핑", "캠프", "글램핑", "리조트", "쏠비치", "펜션", "콘도"]
 
 # 코스 추천 기준월 [임의 가정] M4에서 확인된 핵심 비수기
 TARGET_MONTHS = ["2026-03", "2026-04"]
