@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createApp } from '../server.mjs';
 
 async function withApp(fn, options = {}) {
-  const server = await createApp(options);
+  const server = await createApp({liveM7:false,...options});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   try { await fn(base); } finally { await new Promise(resolve => server.close(resolve)); }
@@ -117,4 +117,46 @@ test('TourAPI success is normalized and key never returned; upstream failure is 
     assert.equal(response.status,502);
     assert.ok(!(await response.text()).includes(key));
   },{apiKey:key,fetchImpl:async()=>{throw new Error(key);}});
+});
+
+test('M7 live weather and road route are attached when enabled', async () => {
+  const fetchImpl=async url => {
+    const parsed=new URL(url);
+    if(parsed.hostname==='api.open-meteo.com') {
+      assert.equal(parsed.searchParams.get('start_date'),'2026-03-15');
+      return new Response(JSON.stringify({daily:{
+        weather_code:[3],
+        temperature_2m_min:[4.2],
+        temperature_2m_max:[14.8],
+        precipitation_sum:[0.4],
+        precipitation_probability_max:[35],
+        wind_speed_10m_max:[12.1],
+      }}));
+    }
+    if(parsed.hostname==='router.project-osrm.org') {
+      return new Response(JSON.stringify({code:'Ok',routes:[{
+        distance:12345,
+        duration:2345,
+        legs:[{distance:4567,duration:900},{distance:7778,duration:1445}],
+        geometry:{coordinates:[[128.3697,38.0764],[128.3193,38.0347],[128.3409,38.119]]},
+      }]}));
+    }
+    throw new Error('unexpected external request: '+url);
+  };
+  await withApp(async base => {
+    const q=new URLSearchParams({region:'인제군',date:'2026-03-15',theme:'all'});
+    const result=await (await fetch(base+'/api/recommendations?'+q)).json();
+    const course=result.courses[0];
+    assert.equal(course.weather.status,'live');
+    assert.equal(course.weather.temperatureMaxC,14.8);
+    assert.match(course.weather.message,/야외|비/);
+    assert.equal(course.route.status,'live');
+    assert.equal(course.route.distanceKm,12.35);
+    assert.equal(course.route.durationMin,39);
+    assert.equal(course.route.legs.length,2);
+    assert.deepEqual(course.route.geometry[0],[38.0764,128.3697]);
+    const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id)+'?date=2026-03-15')).json();
+    assert.equal(detail.weather.status,'live');
+    assert.equal(detail.route.status,'live');
+  }, {liveM7:true,todayKst:'2026-03-15',fetchImpl});
 });

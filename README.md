@@ -4,7 +4,7 @@
 
 Node.js 24 / npm 11 설치 후 저장소 루트에서 `npm ci`, `npm start`를 실행하고 [http://localhost:3000](http://localhost:3000)에 접속합니다. 개발은 `npm run dev`, API 검증은 `npm test`입니다.
 
-화면 코드는 `frontend/`, 서버 코드는 `backend/`에 분리했습니다. 현재는 사진 없이 2026년 3·4월 분석 코스 조회, 테마 필터, 코스 선택, 관광지 상세와 외부 지도 검색을 제공합니다. `.env`에 실제 TourAPI 키를 넣으면 상세에서 최신 기본정보를 조회할 수 있습니다. 실시간 예보·휴무 필터·실제 주행시간은 아직 구현되지 않았습니다.
+화면 코드는 `frontend/`, 서버 코드는 `backend/`에 분리했습니다. 현재는 2026년 3·4월 분석 코스 조회, 테마 필터, 코스 선택, 관광지 상세, 방문일 정기휴무 경고, Open-Meteo 실시간 예보, OSRM 도로 경로 기반 이동시간을 제공합니다. `.env`에 실제 TourAPI 키를 넣으면 상세에서 최신 기본정보를 조회할 수 있습니다. 실시간 예보는 예보 제공 범위 밖 날짜에서는 과거 분석 기준으로 fallback됩니다.
 
 팀 설치 안내: [docs/NODE_SETUP.md](docs/NODE_SETUP.md). API 안내: [backend/README.md](backend/README.md).
 
@@ -31,6 +31,7 @@ pip install -r requirements.txt
 
 cp .env.example .env
 # .env 파일을 열어 TOURAPI_SERVICE_KEY=발급받은키 로 채워넣기
+# M7 실시간 예보/도로 경로를 끄려면 ENABLE_LIVE_M7=0
 ```
 `.env`는 `.gitignore`에 이미 포함되어 있어 GitHub에 올라가지 않습니다.
 
