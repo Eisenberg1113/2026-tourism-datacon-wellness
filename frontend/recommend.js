@@ -1,6 +1,19 @@
 import { $, text, api, errorMessage, context, link } from './app.js';
 let sequence=0;
 
+function closureBadge(label='방문일 휴무 주의'){
+  const badge=text('span',label,'warning-badge');
+  badge.title='선택한 날짜에 정기휴무로 판정된 방문지가 포함되어 있습니다.';
+  return badge;
+}
+function routeLabel(course){
+  return course.route?.status==='live' ? `실도로 ${course.route.distanceKm}km · 약 ${course.route.durationMin}분` : `직선거리 ${course.distanceKm}km`;
+}
+function weatherLabel(weather){
+  if(weather?.status==='live')return `예보 ${weather.temperatureMinC}~${weather.temperatureMaxC}℃ · 강수확률 ${weather.precipitationProbabilityMax}%`;
+  return '실시간 예보 미반영';
+}
+
 async function search(query,{push=false,focus=false}={}){
   const version=++sequence;
   $('search').disabled=true;$('status').textContent='추천 코스를 찾고 있습니다…';$('results').hidden=true;
@@ -13,7 +26,8 @@ async function search(query,{push=false,focus=false}={}){
     if(!result.courses.length)$('course-list').append(text('p','이 조건에 맞는 기존 코스가 없습니다. 다른 테마나 지역을 선택해 주세요.','empty'));
     result.courses.forEach((course,index)=>{
       const card=text('article','','card');
-      card.append(text('span',`COURSE ${String(index+1).padStart(2,'0')} · ${course.region}`,'eyebrow'),text('h3',`${course.stops[0].name}에서 시작하는 하루`),text('p',course.stops.map(s=>s.name).join(' → ')),text('p',`평균 ${course.score.toFixed(2)}점 · ${course.stops.length}곳 · 직선거리 ${course.distanceKm}km`,'score'));
+      card.append(text('span',`COURSE ${String(index+1).padStart(2,'0')} · ${course.region}`,'eyebrow'),text('h3',`${course.stops[0].name}에서 시작하는 하루`),text('p',course.stops.map(s=>s.name).join(' → ')),text('p',`평균 ${course.score.toFixed(2)}점 · ${course.stops.length}곳 · ${routeLabel(course)}`,'score'),text('p',weatherLabel(course.weather),'score'));
+      if(course.hasClosureWarning)card.append(closureBadge(`정기휴무 ${course.stops.filter(s=>s.closedOnDate).length}곳`));
       const next=context(query);next.set('id',course.id);card.append(link('코스 자세히 보기 →','/course',next));$('course-list').append(card);
     });
     $('status').textContent=result.courses.length?`${result.courses.length}개 코스를 찾았습니다. 지역과 테마에 따라 3개 미만일 수 있습니다.`:'조건에 맞는 코스가 없습니다.';

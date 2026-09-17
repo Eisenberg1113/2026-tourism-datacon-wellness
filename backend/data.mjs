@@ -98,6 +98,6 @@ export async function loadData() {
       return {...c,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
     });
     return {basis:'historical-analysis',date,month,courses:withClosureInfo,
-      notice:'월별 과거 분석에 기반한 코스입니다. 당일 예보·실제 주행시간을 반영한 결과는 아닙니다. 방문일 기준 정기휴무는 반영했으나, 계절 한정·임시 휴무는 별도 확인이 필요합니다.'};
+      notice:'월별 과거 분석에 기반한 기존 코스입니다. 방문일 기준 정기휴무는 반영했으나, 계절 한정·임시 휴무는 별도 확인이 필요합니다.'};
   }};
 }

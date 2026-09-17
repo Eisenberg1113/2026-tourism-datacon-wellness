@@ -67,7 +67,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 `.env`의 `TOURAPI_SERVICE_KEY`에 실제 키를 입력한다. `.env`는 Git에서 제외하며, 팀에는 값 없는 `.env.example`만 공유한다. TourAPI 비밀키는 백엔드에서만 사용하고 브라우저에 전달하지 않는다.
 
-`npm start`와 `npm run dev`는 Node.js의 `--env-file-if-exists=.env` 옵션으로 루트의 환경변수를 읽는다. `.env`가 없어도 분석 데이터 조회는 가능하지만 TourAPI 최신 조회에는 실제 키가 필요하다. PORT 기본값은 3000, HOST 기본값은 127.0.0.1이다.
+`npm start`와 `npm run dev`는 Node.js의 `--env-file-if-exists=.env` 옵션으로 루트의 환경변수를 읽는다. `.env`가 없어도 분석 데이터 조회는 가능하지만 TourAPI 최신 조회에는 실제 키가 필요하다. M7 실시간 예보·도로 경로는 기본으로 켜져 있으며, 외부 호출을 막아야 하는 환경에서는 `ENABLE_LIVE_M7=0`으로 끈다. PORT 기본값은 3000, HOST 기본값은 127.0.0.1이다.
 
 ## 4. Python 데이터 작업도 할 경우
 
@@ -89,6 +89,6 @@ Python 패키지는 `.venv`, Node 패키지는 `node_modules`에 설치된다. �
 - 팀원·배포 환경: 저장소를 갱신하고 `npm ci`. lock 파일과 package.json이 불일치하면 담당자가 원인을 확인해 다시 맞춘다.
 - `.nvmrc`는 Node 24 계열을 지정한다. 패치 버전까지 고정한 설정은 아니므로 설치된 정확한 패치 버전은 팀에서 함께 기록한다.
 
-현재는 별도 프론트엔드 빌드 없이 HTML/CSS/JavaScript와 Node 서버를 실행한다. 추천은 2026년 3·4월 과거 분석 결과이며, 실시간 예보·휴무·주행시간을 반영하는 단계는 아직 아니다. 상세의 최신 조회는 TourAPI 기본정보, 지도 버튼은 외부 지도 검색을 제공한다.
+현재는 별도 프론트엔드 빌드 없이 HTML/CSS/JavaScript와 Node 서버를 실행한다. 추천은 2026년 3·4월 과거 분석 결과를 기준으로 하며, 방문일 정기휴무 경고와 M7 실시간 예보·도로 경로 이동시간을 추가 표시한다. 예보 제공 범위 밖 날짜나 외부 API 실패 시에는 기존 과거 분석·직선거리 기준으로 fallback한다. 상세의 최신 조회는 TourAPI 기본정보를 제공한다.
 
 공식 문서: [Node 다운로드](https://nodejs.org/en/download), [Node 환경변수 파일](https://nodejs.org/docs/latest-v24.x/api/cli.html#--env-filefile), [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/), [package.json engines](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#engines).
