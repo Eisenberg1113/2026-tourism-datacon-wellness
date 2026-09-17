@@ -1,0 +1,544 @@
+{
+  "delivery_date": "2026-09-16",
+  "period": [
+    "2025-07",
+    "2026-06"
+  ],
+  "regions": [
+    "강릉시",
+    "속초시",
+    "양양군",
+    "동해시"
+  ],
+  "status": "csv_imported_not_course_ready",
+  "sources": [
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_거리별 방문자 분포.csv",
+      "rows": 5,
+      "sha256": "387f8af51c14732d67a6c51d2b571361abdccd5c0c049d9a3ec32e801340b6af"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_내비게이션 검색 유형 분포.csv",
+      "rows": 41,
+      "sha256": "533d995060556fe5424fb21f7734b0575914679307d00d59e325375b176ecf01"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_내비게이션 검색 현지인_외지인 관심지점 비교.csv",
+      "rows": 9,
+      "sha256": "f850487ef0278d10dc08b6c407ea9ab765b1112366296ef55b49df94ef8e4b82"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_내비게이션 목적지 유형별 검색량 .csv",
+      "rows": 120,
+      "sha256": "ad475567691e494cf8900af7f3795cc0d02b071662def993e7dfd4253c6bd3bd"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_방문자 거주지 분포.csv",
+      "rows": 254,
+      "sha256": "9a81e1b11fc5b999942278be8685a7922fda2fcbe098f7d95721b30a16b7f22c"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_방문자 성연령별 분포.csv",
+      "rows": 8,
+      "sha256": "48bdeef586d4fbe26373b47d1b819d82d7be9645d72447c3499542d3418d70ac"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_방문자 수(연인원) 추이.csv",
+      "rows": 12,
+      "sha256": "bf8d2de64bde758e40b07480f7bacd27ab4e0393504440d56651836b48432c14"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140253_강릉시_202507-202606_데이터랩_다운로드/20260916140253_외국인 방문 현황.csv",
+      "rows": 25,
+      "sha256": "c2df1e411856b5e0837eddb7a7cf8d3bcde358a254b833f3f2448f6f999c4ddb"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_내국인 관심 관광지.csv",
+      "rows": 100,
+      "sha256": "436dc8ea0aceab86e3b66cd67014b4c0fb1e29ef50405e250f34caa1a0137f4e"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_외국인 관심 관광지_영어권.csv",
+      "rows": 100,
+      "sha256": "f7a20a72a73ea9fc9b5a042d95829deebf2d417f5c1fcffcc1c75cdc7aca4662"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_외국인 관심 관광지_일본어.csv",
+      "rows": 100,
+      "sha256": "d42e6f42769ec97075eb73026fa247bb6b32960ad275e4a03ff0e53dadd03a05"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_외국인 관심 관광지_중간체.csv",
+      "rows": 100,
+      "sha256": "b262ed7154c41d67ea0c0e7d8bae97acba344bceb5fe409cd399287c0ea30a09"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_외국인 관심 관광지_중번체.csv",
+      "rows": 100,
+      "sha256": "721450a475d1966b8732f7f8f353e8577b0196fbe9cd6b0d2142fb1ad2c21002"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_인기관광지_외지인.csv",
+      "rows": 100,
+      "sha256": "02f3854e87084f5366b64f43c2bec7f2e2e26ddb479ce11d8327e4afb081cb4b"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_인기관광지_전체.csv",
+      "rows": 100,
+      "sha256": "3e944aba4d98728d390e9ca2392958b6dfcd6b0ec7e79df86f3055a0de42c405"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_인기관광지_현지인.csv",
+      "rows": 100,
+      "sha256": "181745606b8ba9fecee917f0e3f60e621d7a8c35e4a7dc181074bd6bbfb7c721"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_주요 유료관광지점 입장객 수_내국인 .csv",
+      "rows": 216,
+      "sha256": "3e8725e4a7f157ff1c5c6ce65096a57ce1d9f476887b6769b250f4dcf348bc37"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_주요 유료관광지점 입장객 수_외국인.csv",
+      "rows": 36,
+      "sha256": "16b7c36ca8e3af60df288fb3b8b6739cf523c56b13aa0b6ee1a601e8bb87af86"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_주요 유료관광지점 입장객 수_전체.csv",
+      "rows": 216,
+      "sha256": "b87508f764609e70b718c73afc80a8a34c834940a00fa00bf7144b9a49bde5ec"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_중심 관광지.csv",
+      "rows": 100,
+      "sha256": "20e08c19496d8c51860dfc2b0c6e964a744e73e993716331516bf2ee551d487f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_지역_맛집_외지인.csv",
+      "rows": 100,
+      "sha256": "077922de8404e94b6929b0054fcfdcad6ea5ed59817c6ae64943eb043c026f83"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_지역_맛집_전체.csv",
+      "rows": 100,
+      "sha256": "ff2e9c51aa7bffbff37a9de15a560c239f81fe38d78452ada4b8f7ab2f0e275f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916140333_강릉시_202507-202606_데이터랩_다운로드/20260916140333_지역맛집_현지인.csv",
+      "rows": 100,
+      "sha256": "b10bcff9238807ec07253cfc948c4d97e8aab7df3f31e8f742cbebba060ea094"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_거리별 방문자 분포.csv",
+      "rows": 6,
+      "sha256": "7171fc122128461d999be699a8fcff7efdf8c025f33538b4782530643b84a326"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_내비게이션 검색 유형 분포.csv",
+      "rows": 42,
+      "sha256": "722941ab6842b6562040c9247a95254d0a6129ec309440acc908d8124f521b9c"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_내비게이션 검색 현지인_외지인 관심지점 비교.csv",
+      "rows": 9,
+      "sha256": "372922daddc7406ef59c60588c33338391b2d121d89a1019ea00d4bfd8e4c93c"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_내비게이션 목적지 유형별 검색량 .csv",
+      "rows": 120,
+      "sha256": "be8f3b78f363b3a932b98e4e5f6a29825abe20ac10586bdf161e7688f57913ce"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_방문자 거주지 분포.csv",
+      "rows": 254,
+      "sha256": "bed931decf7fa6b1ff1818a45b9ac6e40264eb0a020b01f3fe71d9e32a684a59"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_방문자 성연령별 분포.csv",
+      "rows": 8,
+      "sha256": "cb349f8657925eda70bc549d3c5e387dc6e539e7aebb8a19201642641ef90ad2"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_방문자 수(연인원) 추이.csv",
+      "rows": 12,
+      "sha256": "2d0ab579a6d7167495538922e603fe9617b62278e3474e69eef216c52c432ea6"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190437_속초시_202507-202606_데이터랩_다운로드/20260916190437_외국인 방문 현황.csv",
+      "rows": 25,
+      "sha256": "23e9ac49861cdf8549f3dd3554527378a8c6103229fdda4681c3c72889e4c012"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_내국인 관심 관광지.csv",
+      "rows": 100,
+      "sha256": "be35defe068f9272cbdabe842793323400dd86f287f09849ca2379efd095f0bd"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_외국인 관심 관광지_영어권.csv",
+      "rows": 75,
+      "sha256": "ade9752d5fbbbc206acef0939715b80ec485d6e307897a676472584c3c935d72"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_외국인 관심 관광지_일본어.csv",
+      "rows": 100,
+      "sha256": "9dc41267e9ae795310d8ad81215126c9f6d957f78da9791286bdc3ed709e35f1"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_외국인 관심 관광지_중간체.csv",
+      "rows": 56,
+      "sha256": "dc961b96cfe8c8018cfa57a7b5804ea83349de2b25593a11f3ba8c3151252249"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_외국인 관심 관광지_중번체.csv",
+      "rows": 53,
+      "sha256": "1c0661d354aad09d0f66582dc90b87a5db271a88a5da448ab7e203287c807214"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_인기관광지_외지인.csv",
+      "rows": 100,
+      "sha256": "3a1ee5dc79974b1560a0796fe5300e1f2e4288e669370b2460f1fcbaccf9b971"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_인기관광지_전체.csv",
+      "rows": 100,
+      "sha256": "d0a8704d6f487aa2e4596b2401cea1f2882f9615dc022fb69d0184b05c3f9dd0"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_인기관광지_현지인.csv",
+      "rows": 100,
+      "sha256": "ecc6dcafbd24a597f24fe9d62c037633f6cd7b73016a89cae75a05487244ac3a"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_주요 유료관광지점 입장객 수_내국인 .csv",
+      "rows": 168,
+      "sha256": "71d68f81ef6d2f6bbaf2f19b86ad181e3d0030589e6f040ff037b2d26a294b67"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_주요 유료관광지점 입장객 수_외국인.csv",
+      "rows": 60,
+      "sha256": "2c5b04889b5d386595b6596fa3fadcd59a91e25625a156a5b98666317472bfc1"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_주요 유료관광지점 입장객 수_전체.csv",
+      "rows": 168,
+      "sha256": "a22c6bb70f33075d056806ec4a649569c3a8d0f8d29660a5fa061967b6ef1851"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_중심 관광지.csv",
+      "rows": 100,
+      "sha256": "cedfc11ad7cfd66014d3eb0ce113fcc519b9ea2fb9996158b64d87f65a45aafb"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_지역_맛집_외지인.csv",
+      "rows": 100,
+      "sha256": "dc905ef68fc336634e28eca2edd4ef6c6aaed70581be43b955ee25ee7d826c64"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_지역_맛집_전체.csv",
+      "rows": 100,
+      "sha256": "f324d3772ef5bd5744661540ba2953a74c6ba31b485deec0a42ac0c357ebbcea"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190511_속초시_202507-202606_데이터랩_다운로드/20260916190511_지역맛집_현지인.csv",
+      "rows": 100,
+      "sha256": "129e0b29e94b9e5f01d151b730b1028c36f4c999b8b4ff485a13713ccc2aebde"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_거리별 방문자 분포.csv",
+      "rows": 6,
+      "sha256": "b9fe389e2d72152d50307691dd81f58fe484ff7e3bf565636504d691a7e0e35f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_내비게이션 검색 유형 분포.csv",
+      "rows": 39,
+      "sha256": "489b9417416e99fece09b7b74c9c67ace22df8ca5640f91c57336f45746ea3a5"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_내비게이션 검색 현지인_외지인 관심지점 비교.csv",
+      "rows": 9,
+      "sha256": "ff8235220908dfa8d689b528dcc1e28d6bd76f8c08f7c9589df67f1e71297b42"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_내비게이션 목적지 유형별 검색량 .csv",
+      "rows": 120,
+      "sha256": "a381c8715ba8b5f1f7b774a5bd8a96ef684254835515d6e09df8e3f0caa7aea5"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_방문자 거주지 분포.csv",
+      "rows": 254,
+      "sha256": "f0e95c79ae2e546230d167535f4e6d1b1aac83eb900f1af9c6b77ff23c64306e"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_방문자 성연령별 분포.csv",
+      "rows": 8,
+      "sha256": "877f6ef504056f6339af84f25d693a80e01b86bb59d020d196a777e62f470426"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_방문자 수(연인원) 추이.csv",
+      "rows": 12,
+      "sha256": "29fcd63dc2cb856d5df6c8c4f33be2bf33d11fc6412bf06be3ba4af322c39ce2"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916191204_양양군_202507-202606_데이터랩_다운로드/20260916191204_외국인 방문 현황.csv",
+      "rows": 25,
+      "sha256": "195d9b8d040d5b954bca6855709c3c356a3e09253658101ee6bd77edb285a724"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_내국인 관심 관광지.csv",
+      "rows": 100,
+      "sha256": "7b4415ae9bde02d2242ad5af82d7a374cbc4322b58d3d8826e2186b9c9e1347f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_외국인 관심 관광지_영어권.csv",
+      "rows": 47,
+      "sha256": "b23dbed751e13657d7b4daaf31392739c261873550cb7d715daefc911350fa7d"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_외국인 관심 관광지_일본어.csv",
+      "rows": 55,
+      "sha256": "78786a3290d4381991dda88a756179e19822ed8f1236e08d8a55b234ba5808bb"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_외국인 관심 관광지_중간체.csv",
+      "rows": 31,
+      "sha256": "ac8b876984354330b798d5344567b0a2ceda9d515042143b15f55545a4ebb6dc"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_외국인 관심 관광지_중번체.csv",
+      "rows": 29,
+      "sha256": "322f8568aa87fa1d189341de73b72e06555d5bad2c6a1012b54bb16b63b5137f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_인기관광지_외지인.csv",
+      "rows": 100,
+      "sha256": "56b106d95a5030901618185af3c1790aa2f4b5621ded7f5a068cd671e1fd006b"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_인기관광지_전체.csv",
+      "rows": 100,
+      "sha256": "4a526e353f98d0ba56aab19bb979ff10d6be45fc8102aa10f8fbf4838106e8e5"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_인기관광지_현지인.csv",
+      "rows": 100,
+      "sha256": "c9f9cf50a95c521cfbcfce86a0cae48fed62c8892189f3bb53ae4cc647e65cca"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_주요 유료관광지점 입장객 수_내국인 .csv",
+      "rows": 48,
+      "sha256": "18206b25f88bab07dcacc0b20a239b4f78f841157b494191edafb3011f19e758"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_주요 유료관광지점 입장객 수_외국인.csv",
+      "rows": 24,
+      "sha256": "83c87cc30bba1f31b227258d7b524d5b0c56b4d82e5ecef53ea78dce2757a820"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_주요 유료관광지점 입장객 수_전체.csv",
+      "rows": 48,
+      "sha256": "fb60ca396f6558a77b8d88fbb9256394c015dd4ace44d483b25d00833bb542bb"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_중심 관광지.csv",
+      "rows": 100,
+      "sha256": "7c137da6f4e238a5f6c5d0075e3d4eb8558852ef3f9774b351b3bee890af2ff3"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_지역_맛집_외지인.csv",
+      "rows": 100,
+      "sha256": "fea66c44e52f60d39b6531c72ba7629622d2d0c8214b70962b5affa2a027acd7"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_지역_맛집_전체.csv",
+      "rows": 100,
+      "sha256": "0a6895b372eaf2dc9529d4e3f4efa8a6b1acebe667b1e768680f3ffab5c18314"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190812_양양군_202507-202606_데이터랩_다운로드/20260916190812_지역맛집_현지인.csv",
+      "rows": 100,
+      "sha256": "c31bd98ab5fd82432ea59d431d52c163e3e441d6bff1f195c1b69cfcbb3f384f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_거리별 방문자 분포.csv",
+      "rows": 6,
+      "sha256": "30ab23aa2d8dd585ba7ee99c3fccec3dbf038cd015be5428ea5cb150eeffa8a5"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_내비게이션 검색 유형 분포.csv",
+      "rows": 39,
+      "sha256": "e1c3b0fe48340ce4958c5ae4b4ab6a263c28d79a3996292d951c80608850723f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_내비게이션 검색 현지인_외지인 관심지점 비교.csv",
+      "rows": 9,
+      "sha256": "aedaffe06ee56cee171f532ea94aa42c6bf2b1a2781ece889eaa7f0b36f7c4b3"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_내비게이션 목적지 유형별 검색량 .csv",
+      "rows": 120,
+      "sha256": "a8004a4a3bf88428929607e6a493a3b444d9fdeddca838927607a016d788b615"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_방문자 거주지 분포.csv",
+      "rows": 254,
+      "sha256": "b33428563d3a25595f476237e05946d3d1e9bbf419dcd29a845603d8dcb1590c"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_방문자 성연령별 분포.csv",
+      "rows": 8,
+      "sha256": "ca7a9dc78a70f0075cc32ab880f9ef749729e38542ddacf908d4fcbd42b04a4f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_방문자 수(연인원) 추이.csv",
+      "rows": 12,
+      "sha256": "7bc1a2df398f3a168f6041e51a29464c7e8d65c6045e7bd0568d1724274ec5ac"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916185922_동해시_202507-202606_데이터랩_다운로드/20260916185922_외국인 방문 현황.csv",
+      "rows": 25,
+      "sha256": "19eb5384e6acc7b9383ce685076dfd149022a398cf012bfb5b254655f18ac65f"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_내국인 관심 관광지.csv",
+      "rows": 100,
+      "sha256": "5241bd77d16ad804471d285b8f6049efcb5a467621d32b9bc43390379448daa7"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_외국인 관심 관광지_영어권.csv",
+      "rows": 35,
+      "sha256": "a295a0fd17fd51ea96568f29c7c5ecbe8e2d529de9647d828d5c90656a4e5c71"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_외국인 관심 관광지_일본어.csv",
+      "rows": 32,
+      "sha256": "e391a81ac8d2b4aebe60767d42fe17fb06f77031f0285c3473537ebe93534a49"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_외국인 관심 관광지_중간체.csv",
+      "rows": 34,
+      "sha256": "2ffd1c5213db8f871a11ba0e4226cdbeb93cd3c2de1bee2bf8df3b9bf8dcaf8d"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_외국인 관심 관광지_중번체.csv",
+      "rows": 34,
+      "sha256": "e61e3c9bd6b03eec22c9bcfcdcfe3a2b7b365e720b7c94b830c6f0269a263bc1"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_인기관광지_외지인.csv",
+      "rows": 100,
+      "sha256": "387eaad25825ce50e475ec170e0e2ff890d818275ad719e0fe0f314d4a98c9a0"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_인기관광지_전체.csv",
+      "rows": 100,
+      "sha256": "cfa3f9fe8a51144fd36a54d74f01b65ce3ab9e996b10e6981d9683f638b568ea"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_인기관광지_현지인.csv",
+      "rows": 100,
+      "sha256": "3678af81b947e54d546457136fa99302c8c58912dd21c2ec642a8763ff2594a8"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_주요 유료관광지점 입장객 수_내국인 .csv",
+      "rows": 72,
+      "sha256": "00b4f4503719f8b3991b5cb19633e65503d132865c1ba1f34b7970187db5de7b"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_주요 유료관광지점 입장객 수_외국인.csv",
+      "rows": 24,
+      "sha256": "d0a30aab30245adbb21885142b29514fd12850870133f7fab33518c9a103a6dd"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_주요 유료관광지점 입장객 수_전체.csv",
+      "rows": 72,
+      "sha256": "2550fea3e6d81cd35390f63deba0114cde9197db8b0a6f2090758926464ddcae"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_중심 관광지.csv",
+      "rows": 100,
+      "sha256": "9b45a6aaf583f5e33409c474be0c8388f87cf2af27c4cff33b6c885cd8d1f578"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_지역_맛집_외지인.csv",
+      "rows": 100,
+      "sha256": "b782ad86745453bbd0c86ea9805fcf03c155f514fa1c02e4788a447f01de5e51"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_지역_맛집_전체.csv",
+      "rows": 100,
+      "sha256": "78787f03d0a693b9a789ce81e9eb54da30af193f9f5fddc3c9078c4685c6d76c"
+    },
+    {
+      "file": "data/raw/tour-data-lab/expansion_20260916/20260916190016_동해시_202507-202606_데이터랩_다운로드/20260916190016_지역맛집_현지인.csv",
+      "rows": 100,
+      "sha256": "a61f0a7b6ddec3f5ccf1192762237d659e6fe11e6803aa7e1c295d0b15783dc6"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "data/processed/monthly_visitors.csv",
+      "rows": 96,
+      "sha256": "74e1cc1334c75d209495836a8b3a8fadc4564a96079f7f82124a970fbf87d2e3"
+    },
+    {
+      "file": "data/processed/navigation_monthly.csv",
+      "rows": 960,
+      "sha256": "c881e5cde5d9bc29fe65de49d623ab0346a77249dc052a2ed7f871606a03803a"
+    },
+    {
+      "file": "data/processed/residence_distribution.csv",
+      "rows": 2032,
+      "sha256": "02250a3fbe80a162406e8f3b7b65ff1fccc1c56855c649db888e6dfb2aa57e62"
+    },
+    {
+      "file": "data/processed/distance_distribution.csv",
+      "rows": 46,
+      "sha256": "726889438b60c51aa533491e1daf52cc5874ee3f4c52ea69c05ee48f825b3228"
+    },
+    {
+      "file": "data/processed/age_gender_distribution.csv",
+      "rows": 64,
+      "sha256": "a425f324b5f01160ef30a3b992d799ab0f14ebf68dff3e0fa1aaa80ce544538f"
+    },
+    {
+      "file": "data/processed/navigation_category.csv",
+      "rows": 318,
+      "sha256": "e0ea6c90d9bb7c0d0d41efebc3c64bc3b41650e3b42d6457f729ef7e36936adf"
+    },
+    {
+      "file": "data/processed/local_nonlocal_interest.csv",
+      "rows": 72,
+      "sha256": "7a9b0e2a4ff68771c1707c8ea824ce10b3777a039339f05d3f2522f745693c36"
+    },
+    {
+      "file": "data/processed/foreign_visitors.csv",
+      "rows": 200,
+      "sha256": "76d3bdcb25a4ebcbefb52f121e647997d98e8319db3e6539aed95d7149d19848"
+    },
+    {
+      "file": "data/processed/datalab_place_rankings.csv",
+      "rows": 2800,
+      "sha256": "9f0584644ec3ae25245b3973501e48b8af40c4c6b2d05960bec3b58b89978424"
+    },
+    {
+      "file": "data/processed/datalab_place_interests.csv",
+      "rows": 1381,
+      "sha256": "f1f6273f7aa175a95f5417563533c41a9b38c149e0aee891acd6b9d18e2e5e9f"
+    },
+    {
+      "file": "data/processed/datalab_paid_admissions.csv",
+      "rows": 1152,
+      "sha256": "9b78c398a208aebd785509051973a32d287610901fcad8e15b200e419e6dcb08"
+    },
+    {
+      "file": "data/processed/datalab_place_candidates.csv",
+      "rows": 931,
+      "sha256": "e4d804e8f7d2f353a9dc188e0283c62396ace49fee731982ff59674b3e5f397a"
+    }
+  ],
+  "candidates_by_region": {
+    "강릉시": 240,
+    "속초시": 231,
+    "양양군": 228,
+    "동해시": 232
+  }
+}

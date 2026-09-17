@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "584282"
+  },
+  "fetched_at": "2026-09-16T10:48:37Z",
+  "items": [
+    {
+      "contentid": "584282",
+      "contenttypeid": "32",
+      "title": "썬크루즈 호텔&리조트",
+      "createdtime": "20080708222758",
+      "modifiedtime": "20251107105007",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"http://www.esuncruise.com\" target=\"_blank\" title=\"새창 : 썬크루즈 홈페이지로 이동\">http://www.esuncruise.com</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/34/3069134_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/34/3069134_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "32",
+      "sigungucode": "1",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "150",
+      "lclsSystm1": "AC",
+      "lclsSystm2": "AC02",
+      "lclsSystm3": "AC020100",
+      "cat1": "B02",
+      "cat2": "B0201",
+      "cat3": "B02010500",
+      "addr1": "강원특별자치도 강릉시 강동면 헌화로 950-39",
+      "addr2": "",
+      "zipcode": "25631",
+      "mapx": "129.0439806318",
+      "mapy": "37.6820268345",
+      "mlevel": "6",
+      "overview": "썬크루즈는 전국 제일의 해돋이 관광지인 정동진 해안절벽에 위치한 테마형 육상 크루즈 리조트이다. 호화 유람선을 테마로 한 아주 특별한 사계절 휴양지로 2002년 오픈하였으며 조선소에서 특별 주문 제작한 길이 165m 높이 45m의 3만 톤 급 실제 유람선이다. 초호화 유람선을 모티브로 하여 독특한 설계를 자랑하는 썬크루즈는 일출과 동해바다를 감상할 수 있는 콘도형 객실과 호텔형 객실이 있으며, 양식당, 한식당, 회전식 스카이라운지, 나이트클럽, 노래방, 해수풀장 등 각종 부대시설을 갖추고 있다. 또 최첨단 시설을 갖춘 연회장은 각종 세미나, 워크샵 등을 하기에 최적의 장소를 제공한다. 새로운 장르의 크루즈형 테마 리조트인 썬크루즈에서 야자수 사이로 펼쳐진 이국적인 바다의 정취, 또 일출을 바라보며 느끼는 감동은 고객의 삶 속에 새로운 활력소와 함께 아름답고 소중한 추억으로 영원히 간직될 것이다."
+    }
+  ]
+}

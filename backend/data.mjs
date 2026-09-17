@@ -11,10 +11,9 @@ export const THEMES = [
 const WORDS = {forest:/숲|산림|휴양림|자연|수목원/,relax:/온천|찜질|명상|힐링|휴식|스파/,walk:/산책|둘레길|트레킹|탐방|걷기/};
 const KOR_WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
 
-// 날짜 문자열(YYYY-MM-DD)의 한국 시간 기준 요일을 반환. 서버 타임존에 관계없이
-// 항상 KST(+09:00) 기준으로 계산되도록 명시적으로 오프셋을 붙임.
+// 여행일의 달력상 요일을 서버 타임존에 영향받지 않도록 UTC로 계산한다.
 function weekdayOf(dateStr) {
-  return KOR_WEEKDAY[new Date(`${dateStr}T00:00:00+09:00`).getDay()];
+  return KOR_WEEKDAY[new Date(`${dateStr}T00:00:00Z`).getUTCDay()];
 }
 
 export class HttpError extends Error {
@@ -76,7 +75,8 @@ export async function loadData() {
       reason:s.course_reason,themes,stops:list.map(p=>({...detail(p.content_id,s.month),visitOrder:Number(p.visit_order)}))};
   });
   const months=[...new Set(scores.map(s=>s.month))].sort();
-  const regions=['인제군','고성군','영월군','평창군'];
+  const regions=['인제군','고성군','영월군','평창군','강릉시','속초시','양양군','동해시'];
+  const pendingRegions=regions.filter(region=>!courses.some(course=>course.region===region));
   return {detail,course(id,date){
     const result=courses.find(c=>c.id===id);
     if(!result)throw new HttpError(404,'코스를 찾을 수 없습니다.');
@@ -84,20 +84,22 @@ export async function loadData() {
     const targetWeekday=weekdayOf(date);
     const stopsWithWarning=result.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
     return {...result,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
-  },has:id=>byId.has(id),options:{regions,months,themes:THEMES},recommend(query){
+  },has:id=>byId.has(id),options:{regions,pendingRegions,months,themes:THEMES},recommend(query){
     const {region,date,theme='all'}=query;
     if(!regions.includes(region))throw new HttpError(400,'여행 지역을 선택해 주세요.');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw new HttpError(400,'올바른 여행 날짜를 입력해 주세요.');
-    const month=date.slice(0,7);
-    if(!months.includes(month))throw new HttpError(400,'현재 분석 결과는 2026년 3월과 4월만 지원합니다.');
+    const month='2026-'+date.slice(5,7);
+    if(!['2026','2027'].includes(date.slice(0,4))||!months.includes(month))throw new HttpError(400,'여행 날짜는 2026년 또는 2027년의 3월과 4월만 선택할 수 있습니다.');
     if(!THEMES.some(t=>t.id===theme))throw new HttpError(400,'올바른 테마를 선택해 주세요.');
+    if(pendingRegions.includes(region))return {basis:'preparing',availability:'preparing',date,month:null,courses:[],notice:`${region}의 추천 코스를 준비하고 있습니다. 준비가 끝나면 이곳에서 만나보실 수 있어요.`};
     const filtered=courses.filter(c=>c.region===region&&c.month===month&&(theme==='all'||c.themes.includes(theme)));
     const targetWeekday=weekdayOf(date);
     const withClosureInfo=filtered.map(c=>{
       const stopsWithWarning=c.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
       return {...c,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
     });
+    const yearNotice=date.startsWith('2027-')?' 2027년 여행은 2026년 같은 달의 코스·점수를 재사용합니다.':'';
     return {basis:'historical-analysis',date,month,courses:withClosureInfo,
-      notice:'월별 과거 분석에 기반한 기존 코스입니다. 방문일 기준 정기휴무는 반영했으나, 계절 한정·임시 휴무는 별도 확인이 필요합니다.'};
+      notice:`여행일 ${date} · 분석 기준 ${month}.${yearNotice} 방문일 기준 정기휴무를 반영했으며 계절 한정·임시 휴무는 별도 확인이 필요합니다.`};
   }};
 }

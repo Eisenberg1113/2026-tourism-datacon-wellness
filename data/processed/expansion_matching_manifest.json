@@ -1,0 +1,750 @@
+{
+  "review_date": "2026-09-16",
+  "source": "한국관광공사 KorService2 + 데이터랩 202507-202606",
+  "official_wellness_status": "unavailable_HTTP_403",
+  "coordinate_scope": "numeric bounds and address region, not surveyed entrance locations",
+  "outputs": [
+    {
+      "file": "data/processed/expansion_place_matching.csv",
+      "sha256": "9a4c273f0248790ec0eafc1865c829ab3ab2bd69be2e97a1887652df76d7b7a5"
+    },
+    {
+      "file": "data/processed/expansion_place_review_queue.csv",
+      "sha256": "8824b2eb7e04251042024ffbee5660d800af05e8a1f5ff69e4362e331d076e23"
+    },
+    {
+      "file": "data/processed/expansion_reviewed_places.csv",
+      "sha256": "7e75333caa7e28cc28f941afd0f75a4ff22cf2269ae4ea02c912981415f370b3"
+    },
+    {
+      "file": "data/processed/datalab_place_candidates.csv",
+      "sha256": "0545680bd56c5943df631851cb5f86023a3c31725a4ea66ae03d0fa0255d2cdd"
+    },
+    {
+      "file": "data/processed/expansion_matching_summary.json",
+      "sha256": "f946e620f4d893017780e66894041a9bf7ac4171e83fe9bdbc007f823554ce3a"
+    }
+  ],
+  "cache_files": [
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_1223212.json",
+      "sha256": "612bf0bbddc5f03eb23f952da6371b9b0c289767f869a3ad3e3f579dc1766878"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125417.json",
+      "sha256": "2f7254c9e00ea5c15203b5d255e5db2d6109b5246569de3458e8eda71a66bbbe"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125651.json",
+      "sha256": "42e7f7f32a1f179f8638a4d16db8661ba8e39f99c84880705f00f4519cfb250d"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125668.json",
+      "sha256": "47adf4354de2c1c6422d0e7da77fddb07a3f791a3521181a829131957d6bc32b"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125677.json",
+      "sha256": "799f78d117835cf15815d6b7c36b38571bdf8939758a578d9456eb6da1d6f552"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125691.json",
+      "sha256": "7148659b4ba9b1af609782cca5ec3edad5f6f8e8c2d1fa1c7639005c1e1a5fff"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125694.json",
+      "sha256": "61bc1aac8cb4d20d9f35601e408d299f218494afe721ea6309076f6875daea69"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125695.json",
+      "sha256": "cbc0deca5f23a91c93038fbe0f0d991b1a562334afc5ae6326e9a8a78b2bc8de"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125696.json",
+      "sha256": "863ec82db085abe6044ef15299019f1476b7660465737f905bcd233a3bc68edf"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125697.json",
+      "sha256": "e1a68e58bda78fd29a1c6a52756332f35b9723bc38701ac90ef9a5cde411298c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125698.json",
+      "sha256": "3fd8c85f782d0e11e6a2ae3c89ae46f008a63f32a6ef07fa0dbc7a9a1086cee1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125699.json",
+      "sha256": "dc9004abc515c76f5d1439e996ba0142468b5ac08c039c97e34941e43423c2ff"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125701.json",
+      "sha256": "a2889a4665b3cbf1498e45c1c82af97c4baf8ddc6c13041a975d4a1c8b8f4e91"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125702.json",
+      "sha256": "8c63c8579f8981e0fc851118fa59146b5677df694d925a9490c831c3ccec1962"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125703.json",
+      "sha256": "f9c84a27d31949cec8e0c499b02abab2bbf14369bdfbd2fde26212080986e9bb"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125704.json",
+      "sha256": "1407ca5800468cd2dd2400c2adc38943878d4958a0565c0e7a68ac70e4c2cc74"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125707.json",
+      "sha256": "04e960e749e05e4f3ca81a34011c5bc2040730594083500074018fdbafe7c3ee"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125708.json",
+      "sha256": "69727d215d54f09cb3fb5d83cf1d1d0a332472dd897be2861a8d607750817f00"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125713.json",
+      "sha256": "d461d89d8f65a0160ddd23775f2fc8380cab6b07b235acdcc84d369cc0cd5e40"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125716.json",
+      "sha256": "3eb6c4373120acf1a47988d8e9a3552b3441069b59e1f29fd7024fcf82bfff5a"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125718.json",
+      "sha256": "466a21f6ef2e92575a9bfa8b288ad332afebad23ba05d226d6a7cc38d17ec1e5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125720.json",
+      "sha256": "bc4b4065917cf5bbc165c50331492e4dc9857ecdf0e19cfff5d48a22cbd0d523"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125750.json",
+      "sha256": "583eb69fc6810bf0c1c493c49180eb95a14435ca18b793a041efe3625196a6cf"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125773.json",
+      "sha256": "ccdfcb3354141f332968368fa55137e67d201279ec52edc91a66110acf9355ae"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125790.json",
+      "sha256": "dea64bf110f24b852f262fbf1f3f4eec906a155f15d920ab2f13195def5eb3f0"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125792.json",
+      "sha256": "e4a896afe5305e34c6a0a2a26961e8c0f9fdc78d4da4f00bbd044b6ab1b5cda2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125795.json",
+      "sha256": "ba4035fefa4bc335b1bc4bd75c6de0fd36bdbcc1c0d89da4d49de069e76ed315"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125798.json",
+      "sha256": "d7fbe1bb1f8a7e21a30524fb17d4625cb7b77a436782e8f3719f3dce7798756e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_125800.json",
+      "sha256": "ae34438fbfd6ab42bc612a725f15c5ecd45952d98bcd2bc332a6825a65c6ecb4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_126666.json",
+      "sha256": "bfdda8f4a690fd1bffebd5533c99bcc002ef1821db9c34846fdae43a3aa397e7"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_126714.json",
+      "sha256": "e9daeda4682c98e2a735db1a1bcc9aaed079ce076fb8e8c09f5587b9ef82959f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_126738.json",
+      "sha256": "2daaa36ad88d79e05e2800d1da9b02d0824f7401b4c8171964f1caa64430d0c8"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127020.json",
+      "sha256": "5ea969dd8c4bd9727872980f4aa8f6a4c40fd4440221f9c9cacc7ee374f375a4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127037.json",
+      "sha256": "9726dd0995e7f100fb77e806745be4c79c7f9a273185ee6098f78aecd1a4851e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127473.json",
+      "sha256": "c9f64160f25d5869b00c8e23efa441bca3176e8250f513f4cf00aff557fc521a"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127528.json",
+      "sha256": "3d4df39d1bfec5f94a6129ec181794a7bfb149baa447e39be900165880f1d6c9"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127565.json",
+      "sha256": "f0cae506e0a0ba7c1b8f1d0d8c92eb0c606503d56a5f88241c7793fa04cd37b1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127649.json",
+      "sha256": "dd12f334a184063becb4bdeb298d9b19fc55eabdfbf2e69a1b3398f576efcb52"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127671.json",
+      "sha256": "b9d946dfa262e3525b59e5e25653e61e40387675b65c5184131eee857ec644fd"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127713.json",
+      "sha256": "bbf25d29c73cd8f1557b48a841d7a800c524246d638fd81bd5b1f08936cafb7e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127722.json",
+      "sha256": "3767653181679d523e98332c05edf3404ec9487c0aaee24e52682640f05254c9"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127805.json",
+      "sha256": "dbcf713639107fcf66216c5e458279ecc2139c591247ca7fea44d46b581fe538"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_127922.json",
+      "sha256": "d00aa3406fd7dc0e03ff0f4a9cdfb39ac99d9d1a77dda44dd674093db5ca8ac6"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128176.json",
+      "sha256": "176e3a5a5b3f08d06b66d585b99eb67552d72fff2c8364be564ab2efcb3cfc35"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128571.json",
+      "sha256": "aa37c4e90cde489984289b0e7c5a4d9283133523b32e53ae459b7a001810be92"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128721.json",
+      "sha256": "e3da287f02ee6aa4b2afc1025bafa75e23d7d2730a992fbdedaf457122f26484"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128727.json",
+      "sha256": "0f3398ecabed8322899f4da129fea87086d91d2f4b09c8b54ea6f9f3669d0886"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128728.json",
+      "sha256": "ec78de5cf19b8d632e35742fbf6a50b07a1fed29f5badb61f8529df00241ebe8"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128757.json",
+      "sha256": "dbdcc8d8a90bc66e364de27921d979cc14014cad3101ed955067baab3c20c3d4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128758.json",
+      "sha256": "abc877d39a9c13a46baa6ebe07d5bd5c97f33b17f7822ca6dc877debf22b2b24"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128788.json",
+      "sha256": "5492eb68efc4d913aad25b0cafd0c18eeaf106d0373dda5c82a0fcc20a9b2b4a"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128803.json",
+      "sha256": "217de583dbf86d7a97ab28cb837443f99ba6a0f2c1f67edf086e66bc49db7d00"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_128804.json",
+      "sha256": "feb638dfd59213baa2dd42344f17357e0fbc5d202b73556dd43d8b5484b738fd"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129000.json",
+      "sha256": "d50e7c7c603240835fea93e9259d2559b41643ffe754e1559513b9474e877fb5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129176.json",
+      "sha256": "8f4fb6e69afb511e0157590cbf28d170e94c3a2a7ec3d86b791de48d07535c8e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129454.json",
+      "sha256": "e89556a8b9f1c5239272da4b264c5db60be909d51327e277e92c938a09255e27"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129585.json",
+      "sha256": "beb1a76a0510574c7cf38d04724149f2ea290c7ed747bc6aa03e0ac570db51a1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129588.json",
+      "sha256": "acef8c51e587a86a7f608e4e26c89652df20523d38c14167c4fafaf7bb227171"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129593.json",
+      "sha256": "d3353c3d13482e35bf616b886923fa87d5dd9ccbb3a3476463e8976fb5af8307"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129596.json",
+      "sha256": "85faccd38b6f83d40fe73e7f5dcb355630923801947446a7552616f091e70451"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129598.json",
+      "sha256": "54e5373ed9218326a90c77d8b667be4ea0bfa052542ca9b6088c590ea095c138"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_129784.json",
+      "sha256": "a2c1546fb992446b6495b5c2a663ac2d554e8d4e458036144409b992e5865cc3"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_130466.json",
+      "sha256": "dcb78b62570183ea30d4cfe1912201aaa79b66d202fd446f32e8512e9fe44ab0"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_130895.json",
+      "sha256": "d2e0fa0e2c477197c8bd506f920ff874dba415ff61711517578879cc21eff079"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_130930.json",
+      "sha256": "2af213bebc7bb266a6a7121a6cb54c48833a9258e1ee7c99eb6cd2c47ed063fd"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_1625166.json",
+      "sha256": "797e2314d40d0d85e3ce076a0d8e6d94f62fa5215c4391f5cb4fa78a0096fd02"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_1870612.json",
+      "sha256": "b1a594137078ec772889f20fbb0efb9270b3146837e9872aee21f619c742f9a3"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_1932003.json",
+      "sha256": "dada57667621c9b923edfa55b47324cd9ee69fcdf1b14d8beca79bea35d84b41"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_1971306.json",
+      "sha256": "519d0f14753c31e96f798d36c5f28a237937eb968bbe31a8e96ca42c3f33f304"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2364045.json",
+      "sha256": "5f2c404a40d93525f88ab4a9c28759b961be32d16b01ce3e8f883ff6684cb87f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2369002.json",
+      "sha256": "7d0a591d8f7c27f37bcd288931d980b31bc8781b3cdb14efed66abeec7154bf4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2396259.json",
+      "sha256": "7628fb0592d6f7435b44c5509eeb11c5f564f123ac61a5f1a61b86e263d16756"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2414769.json",
+      "sha256": "740e1247303e10462bf82ef6d4e05dda2e8c0b2d69c7362389ef63b32880eea5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2414791.json",
+      "sha256": "1b56c4642413249ec8022a4996bd301d8541701b3353c1fe34c640f3c6dad03f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2494745.json",
+      "sha256": "9d5d119a254c030967a86acf37f6667ffc7c1c59941f6fc676467559e4726436"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2501905.json",
+      "sha256": "858eedf00088715e4d6d8f36464a45feb2db346a0192a148588c7c2d326bff9a"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_250344.json",
+      "sha256": "4175b70d039b826bb1aae0a0ff6b65c169b41454b09482be20083cd7aa9bcfec"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2513888.json",
+      "sha256": "a63cb4cfeadecb4ea9ca5b23e09491bf86959db82a4d33b6062829ce1a040b5d"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2513889.json",
+      "sha256": "9ebb593dbe4e05d9cd5c2d5620321dd7d37691ddb83255f1d506467b93b25d67"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2570330.json",
+      "sha256": "cbc638e698bb07cdaeab62e0048c9d463ac27acdfca0dd4fbac9c7df30552231"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2588752.json",
+      "sha256": "6ba57e422cc091aec16b5b19d87ce2b393dff1846de2456ad7d4c42d0726689f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2605193.json",
+      "sha256": "164a241ef9be8f347c68ff3ea3670460805bb08782fcbc9e76efdc8be1c9eac5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2605196.json",
+      "sha256": "2aa709ee18dd46f8f39265119fcf698baa86082d718f6a48666fb891913b971f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2612292.json",
+      "sha256": "934ade7c9430d04e3f394661e73cb657227770500c5a4f811abbd8fb9e158b05"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2638571.json",
+      "sha256": "b36e262a72923c70fcdc14502e34eee473f9f2d28a9a1bb7b0a6821819a9f2e4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_264370.json",
+      "sha256": "bcc18c0eeddd78084b831fa9c3e5ade20816322e76fa3f6fb24fe40b4733684f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2659548.json",
+      "sha256": "5d97e62370129e28f19c4dc6f85fb4b051d3d7e4fa11471a41b9a038a1bef92d"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2687981.json",
+      "sha256": "a4bf3d1d48e15f68d8249385d68b5f2c932f36ca54bb0ebfc81d88ffb0aedc1c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2702823.json",
+      "sha256": "ccc2c48bc409678c971c664cef2001e4e8a8edc713f2e13264ca19547e9f84e7"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2704383.json",
+      "sha256": "54244868367277f51870018933bc373b29b3ab71f80d1c23580819ee5b7a5b2f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2704780.json",
+      "sha256": "2862ba9da71e3eb1b03925fa8edc1aab46f58bea14c678b78701d68e8ca0e7eb"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2704932.json",
+      "sha256": "2808e1b770c83960aa4f532e94c887ead77a2f2fa9b3f48ab2bfc66a913dee62"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2707937.json",
+      "sha256": "45f14ffa1ff0c32e42aca2ddc70679977ddd9e81893296213b9bca88bdfecbbf"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2710734.json",
+      "sha256": "89ac0281f60a0461be4bc2a8c08d85a323814ad02ebefbebba38cfb9623611f1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2710821.json",
+      "sha256": "63268678ffa90f9a65010f47893368e4514bf29857360e2cc426d14ee21d1c70"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2710823.json",
+      "sha256": "bba972f70e2ea8f4b3b215ecf38a101e997d0727a101360303a684fbdfecb7f9"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2710838.json",
+      "sha256": "95ed18dd872ec4bcc776b0b5b7e2f15a890c72c91b6c584e3bdbb0f0ad059b75"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2710914.json",
+      "sha256": "c9ab5578cab6332cdd98636520724a8c37f3e21374cb04aea261ceb5da154a65"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2711035.json",
+      "sha256": "5ff8e0fef99752d8c9483ed996c953daedf54a9a7f2a0ca7ba9ce8efe9cf0cf4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2711054.json",
+      "sha256": "5db4399be79a20f15734db5e244ce7985e91abb1368ed4ab3a644db71de448d1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2713784.json",
+      "sha256": "d2533bf5fbce6def048b89f960910211078e5af33d4fb3bb3334760cd17a3e03"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714545.json",
+      "sha256": "fd97dbf132fe2242c710cfca3ad86c4cf6decb2c0886837cea9852185901bfc2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714611.json",
+      "sha256": "2f827a8d7b2e920d05cbdfa040999c54c9e04b1781ac1eb91fcf2503dbe91ce3"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714641.json",
+      "sha256": "b4fb4308415efb9ad3dceee39c62a90d4948b6ef95fd06b600c1717d3f4df530"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714642.json",
+      "sha256": "ea718160708d07bcdae0940525fada82f34cf23f4dbf9a4574d6d08175e631b5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714695.json",
+      "sha256": "9011034b4641137e31554fdc137d18d5be024913a15d043841881159b61aa76c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714696.json",
+      "sha256": "718e393c2233179f569b30b7a3964e9c57c442a06a11d9f042c0896239927f38"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714722.json",
+      "sha256": "0a59402b544cd3203bacff0779dde0942a25499101f37889a87545cd88a15e6e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714816.json",
+      "sha256": "61ad841f74fad107f5477cce2b86f5626e25aa079d8d23ec5d9309ba8f0cc3c2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714833.json",
+      "sha256": "b52c5d2813fd1c07998f9fabb8f7d557d40a1c09d8d3bacc767c7d14cd7ba30c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2714850.json",
+      "sha256": "f677c634d12ddb6a2f3356b9f44ff9915338fa9663cc32bdfc892b2e362aaaf9"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2715993.json",
+      "sha256": "e8b3ed760a91095fcd97111993c501d39889d3533c270fbc3ed5437d80c94aea"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2716757.json",
+      "sha256": "17d53bf94381922911846afb2151af07548e0f9c7cc232f3306cc1dd58d28764"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2727741.json",
+      "sha256": "216ee3b57838815ac60f4092dfea66c667baa10ff35418ae26d6710188507eb8"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2731193.json",
+      "sha256": "b3208c900e3a319925eea89f098244f1e7b52dc05216fc51d3b5aad3573f0c03"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2734248.json",
+      "sha256": "878fde9ca29507da7503dd48c039634b41ce453c61d67112adbaa5af834862ba"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2735620.json",
+      "sha256": "a9f5345b873abdfce2ebccdb4935113c2c7f17ad0d0e979ae98aa3d1d4423b3f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2744417.json",
+      "sha256": "69f9726d03c064b2d3ebadc56325988e0a08cc7b7a963e31a3af02a3213d1bf2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2745708.json",
+      "sha256": "a0527a0010bd1860399e730731aee95b0cd043b34a9ad57218ab01ff287aefd7"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2752126.json",
+      "sha256": "652108290200e33b2f323e6085b858d02604cc1fad5e176fed9ec76e97e14dd4"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2764847.json",
+      "sha256": "1131f6e940c73609c324b2fa2892400fe2893794b35967fb2efff1e830b61dd2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2773007.json",
+      "sha256": "4dcee5b9e44a248c26cbb9783f252c6a8b880bc87457689f6afcf2c864487aeb"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2773046.json",
+      "sha256": "09339a1dfcfef1a2de988264fa5e54a69f41fb96afc77759c5468dca772e12a5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2773086.json",
+      "sha256": "e9af8729f5125b6bddd569fc6cebbcb70a8cd072c7452f9802175c55d29f7f6e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2773621.json",
+      "sha256": "8b79036b8b890116256bdfeb1da737d8c183a795b93cd48db1dfde02a3847091"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774430.json",
+      "sha256": "00af585c4da5b59377979659a6c0c8cf132aa5ba1794ec18ea3341a0beecf7ef"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774687.json",
+      "sha256": "169972878ff1579b83621c243d970b3e547a0deeda1944bdc7f62dc7bde476c2"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774698.json",
+      "sha256": "cc778ad5e8d5cc3e0c587ceedd1d9adad783042cf3b77902455ba36094f3c120"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774699.json",
+      "sha256": "6f648ce310c8b958d231884ad13fd42b0aef545ad69f039099ca3c8402fff742"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774703.json",
+      "sha256": "566b8fb60682dfc0631a8ad1fac5423edfc9b7e7db32fd9bbd97402701ff6701"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774721.json",
+      "sha256": "c6d73e42c55c29fbe001adf0eb1e98b5d727a4c8ad3c56d0b8ca575c47426431"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2774728.json",
+      "sha256": "c0dbedf0ff2d0c9e125452f7baa03d9bb66b74b98f24e4ab7cc6ed4accd22634"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2775494.json",
+      "sha256": "03e17614d3a67c1ec9409a33ce6efcb82743a7e9c01105bae783dea5a7785950"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2775500.json",
+      "sha256": "c920db7f42640dcdd9bcef9a74c7a11c0fdeae65b44eae5f66e9ee6926ce2cf1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2776829.json",
+      "sha256": "3dcac5ccc0bdef458eefcc8c4406c3bde392d56c5676057e6e35b3de545c476c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2776846.json",
+      "sha256": "2049ee072cfcca0f32b1c9978b66a3d512bebc35afd12004143643111c627da6"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2776854.json",
+      "sha256": "5a8c986197cd553d51e20a49c42d3e9ea7c1d0b6f36d4920b6931ddef3560663"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2776855.json",
+      "sha256": "60e8852f2dfd072ee02cf810d834bf7a18939e54c44ad756c5616885614dfdd6"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2776859.json",
+      "sha256": "2c3b8eec280a583fe8e4dc1079b76a6cf5b6c5f756f21bb8314b07d3b07d0c6e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2778084.json",
+      "sha256": "5f4e35ce7acfb6ccfc39add42659b75f6f37f1df0a7ac3afb23e48a58a6fe157"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2784323.json",
+      "sha256": "67d4cba713c56ff91b8596c24739cd5d4b53e4085bbc7dd29d894cb17bef8481"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2788875.json",
+      "sha256": "270874c3ac04af4e2ff174533bad9f316538b762da65a3cb6e969a7825f68e7b"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2788991.json",
+      "sha256": "22a59f3464cf1e8069f9799b5d669320968e37219bacb56bb2c92ad2abc5c443"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2804197.json",
+      "sha256": "27f3aac1f2bb994d4b717f064d90ae4b3df375c5a53b53f49aad1c3c3d6b957c"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2820546.json",
+      "sha256": "a2dc3bbf8ecb705c115063f5f2d1b5f9adfb93fcf39420468aee615c0042aacd"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_2915995.json",
+      "sha256": "acb1c7fd0360d8294f09043987ede2f95cdb25298f7322c5be85229f0e55656b"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3022375.json",
+      "sha256": "f0e1982bd057fa194bf5778bbff8ff8e386c517f8963cdf781abb496099ff5f7"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3041749.json",
+      "sha256": "449887b5352856e28fb2a0c2360b99d14efbd4a9df64a44c5d3e2cf0fcc9ca84"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3042140.json",
+      "sha256": "28e1082b990ee280acabd371dba3d0953953bc7f4b08f401ece199a9c9939f19"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3072044.json",
+      "sha256": "8bc6ad93947b6ac7c5f1cbf19d168ca530c10ab3a14c7d96084009e933c77429"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3082578.json",
+      "sha256": "6e5e4e969e003c0745d5000801f8bd4a5dd1577e45b95d7e706ad825b9f7f3cc"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3083216.json",
+      "sha256": "c4ca3ea46f333fe6542fe0e567c2bb98b766abd29ecda69fe4a0f9d4cdab3384"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3100746.json",
+      "sha256": "2d56d8708aaab4113ee8ec8060cc17bb0aceef3d91199ac2bc6d24529f9ef60e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3468741.json",
+      "sha256": "4c25b301224835f7b6b49877d9784e7dd85f0c470485038d82c0ba7e7b189e97"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3497939.json",
+      "sha256": "5ee47871614e9f9d79899788a4fc62cf3d071f4d69f29bf20340db7b0d97b812"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3533176.json",
+      "sha256": "4aad12ef6ce7f6f2a84996c43d374edee3de104fb64b372fcf8d607759edab2d"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3542992.json",
+      "sha256": "aaf14888c82984db4314139ecb033f96146ab16d81ccc630ca699b047242ee10"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3545967.json",
+      "sha256": "e827ca4b4b7a492f94551e50110cb64deb7521f75cf188fab907c44038f73619"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_3546554.json",
+      "sha256": "b82a11beda53b72c382cfb1eb2c90f1153432ebf660bc60e6722ae0ae8a3cf9d"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_4054610.json",
+      "sha256": "6cfce0093ed48693bf23e4d112f6739007c19320e8449f226d9fb07aefe67b53"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_4065554.json",
+      "sha256": "c7e612ad1a37a82ebb41e3f79f83a59c9145d56016fe9ae54029c14f975ec3ac"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_584282.json",
+      "sha256": "c7659b68592ab7d33cc17240cf76e44849408c83a4cb801bca9e723cfe694769"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_585522.json",
+      "sha256": "727feb358fe5f378c0e339a9186af197bf016bb40767415266016934e9d54994"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_585526.json",
+      "sha256": "d7c2c2ec333842390a3bbf53d49ea7b5219b7cb7e2601d4050817f3900aec0f1"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_585585.json",
+      "sha256": "d3d2acca885f0214e17055527ea8dda8a176aa649822a4172b344015c5a0b5be"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_585591.json",
+      "sha256": "90977adc1f7199feb7f786bd9fe446208ab357bf48fbf6e53791e8a0540feb5f"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_585605.json",
+      "sha256": "e15997ba33f7cef86b8613441556d00c4b11a5bc15baa473029a7e6d310fd206"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/detail_987582.json",
+      "sha256": "3c0e078c4cde2de38f962d130814b10bfdef2074d9a5f428d18ec7ff4486a937"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/강릉시_legacy.json",
+      "sha256": "c688fba927f9c60bac51a664cd8fc04ebf07c290310ab953b73852870785d2d0"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/강릉시_legal.json",
+      "sha256": "f56ce7897cc6b0a22ff4f4c462efbc74f2866751cedce464d7b2a2ae009aadfb"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/강릉시_wellness_unavailable.json",
+      "sha256": "e343b9fe2d0e39be0b4f719c069c01b183ebf81694c04dfcba64cbc60cec2df5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/동해시_legacy.json",
+      "sha256": "78d7af0cb816878375e47f35838dceed57140a34d110557df8ae1f6b963d5aea"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/동해시_legal.json",
+      "sha256": "1ea4542e3d448ef8d56921329a8ec3094d151fddf2cfac1f7c907d3bdf2fea92"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/동해시_wellness_unavailable.json",
+      "sha256": "e343b9fe2d0e39be0b4f719c069c01b183ebf81694c04dfcba64cbc60cec2df5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/속초시_legacy.json",
+      "sha256": "bb892d7e593460718aaa80df5026f223f68adb6988c0d4bb2b7d7f60d725ce38"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/속초시_legal.json",
+      "sha256": "088b5f7030fc99590a7326111361326f10eb23816acbdc4dba5a70518303c24e"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/속초시_wellness_unavailable.json",
+      "sha256": "e343b9fe2d0e39be0b4f719c069c01b183ebf81694c04dfcba64cbc60cec2df5"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/양양군_legacy.json",
+      "sha256": "b55a356d07296414ebd667ea6a6b35633c79c30da9867fd09004377ece275c71"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/양양군_legal.json",
+      "sha256": "b93c1ebe55e1cf1b1c047b06d6582d22122e79c9ec735acc5eb642648a3a89a0"
+    },
+    {
+      "file": "data/raw/tourapi/expansion_20260916/양양군_wellness_unavailable.json",
+      "sha256": "e343b9fe2d0e39be0b4f719c069c01b183ebf81694c04dfcba64cbc60cec2df5"
+    }
+  ]
+}

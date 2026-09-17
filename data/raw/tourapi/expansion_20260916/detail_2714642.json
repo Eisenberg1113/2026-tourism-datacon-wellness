@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2714642"
+  },
+  "fetched_at": "2026-09-16T10:44:54Z",
+  "items": [
+    {
+      "contentid": "2714642",
+      "contenttypeid": "12",
+      "title": "고불개해변",
+      "createdtime": "20210427195408",
+      "modifiedtime": "20260313145141",
+      "tel": "",
+      "telname": "",
+      "homepage": "동해관광 https://www.dh.go.kr/tour/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/86/3517386_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/86/3517386_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA02",
+      "lclsSystm3": "NA020900",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 한섬해안길 104",
+      "addr2": "(천곡동)",
+      "zipcode": "25753",
+      "mapx": "129.121701216105",
+      "mapy": "37.5277366978172",
+      "mlevel": "6",
+      "overview": "해안도로와 영동선 철도를 지나 어업을 생업으로 하고 있는 작은 어촌 마을은 만날 수 있다. 이 마을에서 해안가로 나가면 맑은 바닷물과 함께 주변 갯바위와 작은 기암괴석들이 멋들어지게 형성되어 있는 고불개해변이 펼쳐진다. 해초와 이끼류가 자라 더욱 환상적인 모습을 보여주는 온갖 암석과 그것들을 철썩이며 하얀 물보라를 일으키는 파도는 가히 명관이다. 이러한 멋진 장관을 조용하고 소박하게 즐기기 위한 가족단위 피서객이 휴양을 보내거나 전문적으로 조용한 포인트를 찾아다니며 낚시를 즐기는 강태공들이 많이 찾는 해변이다. 인근에는 고불개해변과 같이 동해의 작지만 아름다운 해변풍경을 가진 항구인 천곡항이 있다. \n\n(출처 : 동해관광 홈페이지)"
+    }
+  ]
+}

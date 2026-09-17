@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "1971306"
+  },
+  "fetched_at": "2026-09-16T10:44:54Z",
+  "items": [
+    {
+      "contentid": "1971306",
+      "contenttypeid": "28",
+      "title": "무릉계곡힐링캠핑장",
+      "createdtime": "20141206011008",
+      "modifiedtime": "20260828131144",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://www.campingkorea.or.kr",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/05/3048405_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/05/3048405_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "AC",
+      "lclsSystm2": "AC05",
+      "lclsSystm3": "AC050100",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 삼화로 467",
+      "addr2": "",
+      "zipcode": "25746",
+      "mapx": "129.0265539932",
+      "mapy": "37.4643952559",
+      "mlevel": "6",
+      "overview": "무릉계곡힐링캠핑장는 태고의 신비와 전설 속에 무릉 계곡 명승지에는 복잡한 일상에서 벗어나 편안한 휴식을 누릴 수 있는 자연친화적인 곳이다. 무릉계곡 명승지는 신선이 노닐었다는 일명 무릉도원이라 불리며 두타산과 청옥산을 배경으로 이루어진 계곡으로 수많은 기암괴석과 절경들이 장관을 이루고 있어 마치 현존하는 선경에 와있는 듯한 느낌을 준다. 캠핑장은 제1힐링캠프장과 제2힐링캠프장으로 나누어져 있고 유료로 이용되나 이용 요금이 저렴하다. 캠핑을 하면서 계곡과 산이 주는 자연의 편안함 속에서 힐링을 경험할 수 있다.\n두타산~청옥산으로 이어지는 무릉 계곡 명승지는 전국 트래킹 명소로 손꼽히는 곳이며 트래킹을 하면서 무릉 계곡, 금란전, 옥류동, 학소대, 관음폭포, 선녀탕, 배틀 바위 산성 길, 두타산 협곡 마천루 등을 볼 수 있다."
+    }
+  ]
+}

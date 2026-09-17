@@ -148,6 +148,7 @@ export async function enrichCourse(course, date, options) {
 }
 
 export async function enrichRecommendation(result, options) {
+  if (!result.courses.length) return result;
   const courses = await Promise.all(result.courses.map(course => enrichCourse(course, result.date, options)));
   const liveWeather = courses.some(c => c.weather?.status === 'live');
   const liveRoute = courses.some(c => c.route?.status === 'live');

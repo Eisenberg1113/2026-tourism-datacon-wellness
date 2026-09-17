@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2714850"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "2714850",
+      "contenttypeid": "12",
+      "title": "추암조각공원",
+      "createdtime": "20210429030312",
+      "modifiedtime": "20251027175225",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"https://www.dh.go.kr/tour/selectTourCntntsWebView.do?key=1620&ctgryNo=4&tourNo=67\" target=\"_blank\" title=\"새창 : 동해관광 홈페이지로 이동\">https://www.dh.go.kr/tour</a>",
+      "firstimage": "",
+      "firstimage2": "",
+      "cpyrhtDivCd": "",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE03",
+      "lclsSystm3": "VE030500",
+      "cat1": "A02",
+      "cat2": "A0202",
+      "cat3": "A02020700",
+      "addr1": "강원특별자치도 동해시 촛대바위길 17-1 (추암동)",
+      "addr2": "",
+      "zipcode": "25790",
+      "mapx": "129.1586599490",
+      "mapy": "37.4790469361",
+      "mlevel": "6",
+      "overview": "강원도 동해시 추암동에 위치하고 있으며, 전국 최고의 해돋이 명소인 ‘추암촛대바위’와 연계된 조각공원으로 관광객을 위한 조각전시장과 야외무대 및 휴게시설 등을 갖추고 있다. 추암조각공원에는 평화의 도원, 새벽, 선원, 파도 소리, 빛과 인간, 일출, 회귀 등 상징적인 조형물이 세워져 있다. 또한, 애국의 뜻을 기리기 위해 설치한 6.25 한국전쟁 형제의 벽이 세워져 있다. ‘추암조각공원’의 산책로는 국내 제일의 일출 명소로 유명한 '추암촛대바위', ‘추암해수욕장’과 삼척 ‘이사부공원’까지 이어져있어 산책을 즐기며 아름다운 자연을 감상할 수 있다."
+    }
+  ]
+}
