@@ -75,7 +75,8 @@ export async function loadData() {
       reason:s.course_reason,themes,stops:list.map(p=>({...detail(p.content_id,s.month),visitOrder:Number(p.visit_order)}))};
   });
   const months=[...new Set(scores.map(s=>s.month))].sort();
-  const regions=['인제군','고성군','영월군','평창군'];
+  const regions=['인제군','고성군','영월군','평창군','강릉시','속초시','양양군','동해시'];
+  const pendingRegions=regions.filter(region=>!courses.some(course=>course.region===region));
   return {detail,course(id,date){
     const result=courses.find(c=>c.id===id);
     if(!result)throw new HttpError(404,'코스를 찾을 수 없습니다.');
@@ -83,13 +84,14 @@ export async function loadData() {
     const targetWeekday=weekdayOf(date);
     const stopsWithWarning=result.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
     return {...result,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};
-  },has:id=>byId.has(id),options:{regions,months,themes:THEMES},recommend(query){
+  },has:id=>byId.has(id),options:{regions,pendingRegions,months,themes:THEMES},recommend(query){
     const {region,date,theme='all'}=query;
     if(!regions.includes(region))throw new HttpError(400,'여행 지역을 선택해 주세요.');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw new HttpError(400,'올바른 여행 날짜를 입력해 주세요.');
     const month='2026-'+date.slice(5,7);
     if(!['2026','2027'].includes(date.slice(0,4))||!months.includes(month))throw new HttpError(400,'여행 날짜는 2026년 또는 2027년의 3월과 4월만 선택할 수 있습니다.');
     if(!THEMES.some(t=>t.id===theme))throw new HttpError(400,'올바른 테마를 선택해 주세요.');
+    if(pendingRegions.includes(region))return {basis:'preparing',availability:'preparing',date,month:null,courses:[],notice:`${region}의 추천 코스를 준비하고 있습니다. 준비가 끝나면 이곳에서 만나보실 수 있어요.`};
     const filtered=courses.filter(c=>c.region===region&&c.month===month&&(theme==='all'||c.themes.includes(theme)));
     const targetWeekday=weekdayOf(date);
     const withClosureInfo=filtered.map(c=>{

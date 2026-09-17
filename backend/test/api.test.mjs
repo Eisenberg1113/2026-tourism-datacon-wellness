@@ -2,6 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../server.mjs';
 
+test('every homepage slide is served as an image, including the replacement PNG',async()=>{
+  await withApp(async base=>{
+    const html=await (await fetch(base+'/')).text();
+    const sources=[...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match=>match[1]);
+    assert.equal(sources.length,6);
+    assert.equal(sources[0],'/assets/yeongnangho-spring-official.png');
+    for(const source of sources){
+      const response=await fetch(base+source);
+      assert.equal(response.status,200,source);
+      assert.match(response.headers.get('content-type'),/^image\//);
+      const bytes=new Uint8Array(await response.arrayBuffer());
+      assert.ok(bytes.length>1000);
+      if(source.endsWith('.png'))assert.deepEqual([...bytes.slice(0,8)],[137,80,78,71,13,10,26,10]);
+    }
+  });
+});
+
+test('eight regions are selectable and expansion regions report preparing without invented courses',async()=>{
+  await withApp(async base=>{
+    const options=await (await fetch(base+'/api/options')).json();
+    assert.equal(options.regions.length,8);
+    assert.deepEqual(options.pendingRegions,['강릉시','속초시','양양군','동해시']);
+    for(const region of options.pendingRegions){
+      const response=await fetch(base+'/api/recommendations?'+new URLSearchParams({region,date:'2027-03-15',theme:'all'}));
+      assert.equal(response.status,200);
+      const result=await response.json();
+      assert.equal(result.availability,'preparing');assert.equal(result.month,null);
+      assert.deepEqual(result.courses,[]);assert.ok(result.notice.includes(region));
+    }
+  });
+});
+
 async function withApp(fn, options = {}) {
   const server = await createApp(options);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
