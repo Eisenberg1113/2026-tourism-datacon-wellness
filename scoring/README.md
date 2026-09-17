@@ -21,7 +21,7 @@ python3 04_generate_reasons.py      # 추천 근거 문장 생성
 | `output/attraction_scores.csv` | 관광지 x 기준월별 5개 지표 점수 + 최종 점수 (1,406행) |
 | `output/attraction_scores_with_reasons.csv` | 위 + **추천 근거 문장** |
 | `output/recommended_courses.csv` | 코스별 방문지 목록 (방문 순서 포함) |
-| `output/recommended_courses_summary.csv` | 코스 단위 요약 (18개 코스) |
+| `output/recommended_courses_summary.csv` | 코스 단위 요약 (24개 코스) |
 | `output/recommended_courses_with_reasons.csv` | 위 + **코스 종합 근거 문장** |
 | `output/attraction_distances.csv` | 지역 내 관광지 쌍별 거리 |
 | `output/coordinate_anomalies.csv` | ⚠ 좌표 오류로 제외된 관광지 |
@@ -68,8 +68,8 @@ python3 04_generate_reasons.py      # 추천 근거 문장 생성
 - 지역별로 웰니스 인정 관광지를 **앵커(첫 방문지)** 로 삼고, 이동거리 제약 안에서 점수 높은 곳을 순차 추가하는 **그리디 방식**
 - 코스 간 중복을 막기 위해 이미 다른 코스에 쓰인 관광지는 제외
 - 코스당 3곳, **총 직선거리 40km 이내** (당일치기 기준)
-- **숙박 카테고리는 코스 방문지에서 제외** — 당일치기 코스에서 모텔·펜션은 "들르는 곳"이 아니라고 판단
-  (되돌리려면 `scoring_config.py`의 `COURSE_EXCLUDED_CATEGORIES`를 비우면 됨)
+- **숙박·여행코스 카테고리와 숙박형 이름은 코스 방문지에서 제외** — 카테고리가 레포츠·관광지로 분류된 캠핑장·리조트도 이름 키워드로 제외
+  (`scoring_config.py`의 `COURSE_EXCLUDED_CATEGORIES`, `COURSE_EXCLUDED_NAME_KEYWORDS`에서 관리)
 - 실내·실외가 모두 포함된 코스는 `weather_flexible=True` → 날씨에 따라 유연하게 대응 가능
 
 ### ⚠ 이동거리는 직선거리 기준입니다
@@ -77,11 +77,11 @@ python3 04_generate_reasons.py      # 추천 근거 문장 생성
 **실제 주행거리는 60~80km 수준**일 수 있습니다. M6에서 실시간 길찾기 API로 실제 소요시간을
 확인하면 일부 코스는 당일치기로 부담스러울 수 있으니, M7 검수 때 반드시 확인이 필요합니다.
 
-### 생성 결과: 18개 코스 (마일스톤 목표 10~15개 충족)
+### 생성 결과: 24개 코스
 
-기준월 2026-03, 2026-04 각각에 대해 지역별 최대 3개씩 생성.
+기준월 2026-03, 2026-04 각각에 대해 기존 4개 지역별 3개씩 생성했다.
 
-**⚠ 고성군만 코스가 2개**입니다. 웰니스 인정 관광지가 3곳뿐이라 앵커가 부족해서 생기는 자연스러운 한계입니다. 코스를 더 늘리려면 고성군 웰니스 검수 기준을 완화하거나, 앵커 조건을 "웰니스 인정"에서 "점수 상위"로 바꿔야 합니다.
+추가 4개 지역은 데이터랩 원천 데이터와 TourAPI 1차 매칭 단계다. 운영·휴무·날씨·거리 검증과 점수 계산이 끝나기 전에는 이 산출물에 포함하지 않는다.
 
 ---
 

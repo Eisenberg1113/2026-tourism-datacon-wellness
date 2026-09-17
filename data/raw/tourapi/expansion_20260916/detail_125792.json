@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "125792"
+  },
+  "fetched_at": "2026-09-16T10:44:40Z",
+  "items": [
+    {
+      "contentid": "125792",
+      "contenttypeid": "12",
+      "title": "두타산성",
+      "createdtime": "20021203090000",
+      "modifiedtime": "20260206112224",
+      "tel": "",
+      "telname": "",
+      "homepage": "http://www.dh.go.kr/tour/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/18/3336218_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/18/3336218_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "HS",
+      "lclsSystm2": "HS01",
+      "lclsSystm3": "HS010200",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 삼화로 538 (삼화동)",
+      "addr2": "",
+      "zipcode": "25746",
+      "mapx": "129.0194237656949",
+      "mapy": "37.4633784630935",
+      "mlevel": "6",
+      "overview": "두타산은 동해시 삼화동과 삼척시 하장면 및 미로면의 분기점이 되는 산으로, 동해와 불과 30리 거리에 있어 많은 관광객들이 방문하는 명소이다. 산이름인 ‘두타’는 ‘속세의 번뇌를 버리고 불도 수행을 닦는다’는 뜻이다. 두타산성과 4㎞ 거리를 두고 청옥산과 함께 이어져있으며, 두 산을 연계하여 종주 산행이 가능하다. 두타산성은 동해시 서쪽 먼 곳에 우뚝 솟아 있으며, 과거 봄가을로 기우제를 지내기도 하였으며, 산세가 웅장하고 산림이 우거져 곳곳에 사찰과 유적지, 명승지가 많은 산성이다."
+    }
+  ]
+}

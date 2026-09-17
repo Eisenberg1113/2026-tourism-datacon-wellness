@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2774703"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "2774703",
+      "contenttypeid": "12",
+      "title": "경포생태저류지",
+      "createdtime": "20211116185050",
+      "modifiedtime": "20260313103807",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://visitgangneung.net/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/38/3562138_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/38/3562138_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "150",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA04",
+      "lclsSystm3": "NA040500",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 강릉시 죽헌동",
+      "addr2": "745",
+      "zipcode": "25465",
+      "mapx": "128.88472723311",
+      "mapy": "37.7806902439092",
+      "mlevel": "6",
+      "overview": "경포생태저류지는 집중 호우 시 하천 범람 우려가 있어 하천 기본 계획 및 수해 방지 종합 대책에 의거 저류지를 조성하여 수해로부터 인명과 재산을 예방하고자 설치되었다. 강릉의 명소 오죽헌과 경포호수의 사이에 위치해 있다. 이곳에는 많은 사람이 즐기며 볼 수 있도록 산책로가 조성되어 있다. 꽃향기를 맡으며 힐링할 수 있는 강릉의 명소이며, 봄에는 유채꽃밭과 벚꽃이 화사하게 펼쳐지고 가을에는 코스모스가 넓은 들판에 펼쳐져 장관을 이룬다. 백로, 청둥오리, 두루미 등 철새들을 볼 수 있는 것도 또 하나의 볼거리이다."
+    }
+  ]
+}

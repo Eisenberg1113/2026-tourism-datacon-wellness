@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2735620"
+  },
+  "fetched_at": "2026-09-16T10:44:43Z",
+  "items": [
+    {
+      "contentid": "2735620",
+      "contenttypeid": "12",
+      "title": "감추사",
+      "createdtime": "20210820185711",
+      "modifiedtime": "20251202134333",
+      "tel": "",
+      "telname": "",
+      "homepage": "<a href=\"https://www.dh.go.kr/tour/selectTourCntntsWebView.do?key=1574&ctgryNo=11&tourNo=39\" target=\"_blank\" title=\"새창: 동해관광 홈페이지로 이동\">https://www.dh.go.kr/tour</a>",
+      "firstimage": "http://tong.visitkorea.or.kr/cms/resource/98/3569498_image2_1.jpg",
+      "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/98/3569498_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "32",
+      "sigungucode": "3",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "HS",
+      "lclsSystm2": "HS03",
+      "lclsSystm3": "HS030100",
+      "cat1": "A02",
+      "cat2": "A0201",
+      "cat3": "A02010800",
+      "addr1": "강원특별자치도 동해시 해안로 120 (용정동)",
+      "addr2": "",
+      "zipcode": "25779",
+      "mapx": "129.1262895236",
+      "mapy": "37.5148310688",
+      "mlevel": "6",
+      "overview": "감추사는 동해시 용정동에 위치한 작은 절이다. 영동선의 철길을 건너 옥석정이라는 정자를 지나고 나서 계단을 내려오면 기도도량 옆에 석굴과 감추사가 있다. 건물은 4채밖에 없지만, 저마다 바위 틈새에 교묘하게 들어앉아 있어 각각 멋진 모습을 내비친다. 바닷가에 들어선 절은 대부분 기도처로 유명한 관음도량으로, 바닷가에 관음보살이 상주하고 있다고 믿기 때문에 이곳에서 관음기도와 용왕기도를 올리면 집안의 안녕과 사업이 번창한다고 해서 전국 각지에서도 많은 사람들이 찾아오고 있다. 또한 동해 바다 위로 떠오르는 태양을 향해 소원을 빌면 이루어진다는 속설도 있어 해마다 해돋이 여행으로 오는 관광객들도 많다. 감추사의 절 입구에는 5층석탑이 자리하고 있다. 이 석탑은 한 여신도가 죽을 때 자신의 아들에게 유언을 남겨 만들어진 석탑이라고 한다. 바닷가에서 가깝기 때문에 주변에 기암절벽이 환상적으로 멋진 절경을 이루고 있다. 절 입구 샘물에서는 약수가 흘러넘쳐 늘 많은 사람이 찾아온다. 수중지수라 하여 수명을 감로수라 지었다. 마을에서는 가뭄이 심할 때 이곳에서 기우제를 올리며 뜻을 기리고 있다."
+    }
+  ]
+}

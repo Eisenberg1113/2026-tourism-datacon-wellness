@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2716757"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "2716757",
+      "contenttypeid": "12",
+      "title": "하평해변(동해)",
+      "createdtime": "20210513010418",
+      "modifiedtime": "20260804162230",
+      "tel": "",
+      "telname": "",
+      "homepage": "https://www.dh.go.kr/tour/",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/12/4095612_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/12/4095612_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA02",
+      "lclsSystm3": "NA020900",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 평릉동 40-1",
+      "addr2": "",
+      "zipcode": "",
+      "mapx": "129.1163793241",
+      "mapy": "37.5335303359",
+      "mlevel": "6",
+      "overview": "동해 고속버스터미널에서 도보로 20분, 차량으로 10분 이내의 위치에 펼쳐져 있는 ‘하평해변’은 수심이 얕고 맑은 바다색으로 뒤에 펼쳐진 해송 숲과 함께 조용하고 고즈넉한 분위기를 자아낸다. 때문에 가족단위의 관광객들이 많이 찾으며 해수욕을 즐기거나 휴식을 취하기도 한다. 동해시 평릉동에 위치해 있으며 길이 200m, 폭 20m의 규모로 하얀 백사장과 함께 푸른 바다가 펼쳐져 있다. ‘하평해변’은 둥근 해변에 갯바위들이 멋진 절경으로 늘어서 있는데, 이 바위들이 방파제 역할을 해 거센 파도를 막아주고 아이들이 편안하게 물놀이를 즐길 수도 있다. 바위에는 종종 홍합이 붙어있거나 게들이 걸어 다니는 모습, 따개비들이 널려있는 모습 등을 볼 수 있어 생태체험을 하기에도 좋다."
+    }
+  ]
+}

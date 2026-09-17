@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "2776829"
+  },
+  "fetched_at": "2026-09-16T10:44:49Z",
+  "items": [
+    {
+      "contentid": "2776829",
+      "contenttypeid": "12",
+      "title": "도째비골 해랑전망대",
+      "createdtime": "20211122175354",
+      "modifiedtime": "20260709131150",
+      "tel": "",
+      "telname": "",
+      "homepage": "",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/71/4083771_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/71/4083771_image3_1.jpg",
+      "cpyrhtDivCd": "Type1",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "170",
+      "lclsSystm1": "VE",
+      "lclsSystm2": "VE01",
+      "lclsSystm3": "VE010200",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 동해시 묵호진동",
+      "addr2": "13-48",
+      "zipcode": "25718",
+      "mapx": "129.1203000000",
+      "mapy": "37.5542000000",
+      "mlevel": "6",
+      "overview": "도째비는 도깨비의 방언이다. 도깨비방망이를 형상화하여 바다를 조망할 수 있는 85m 길이의 해상보도 교량이다. 해랑은 바다와 태양 그리고 내가 함께 하는 공간을 의미한다고 한다. 입구에는 도깨비 영역으로 들어가는 의미를 가진 파란색 진입 터널이 있고, 가운데 조형물은 도째비골 스카이밸리 전망대의 봉오리 진 슈퍼트리가 도깨비방망이를 통해 만개했다는 스토리를 조형화했다. 배를 타야만 닿을 수 있는 바다 위 파도를 발아래서 느낄 수 있도록 유리바닥과 메쉬바닥으로 구성한 해상 교량이다."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "endpoint": "KorService2/detailCommon2",
+  "parameters": {
+    "contentId": "125703"
+  },
+  "fetched_at": "2026-09-16T10:44:42Z",
+  "items": [
+    {
+      "contentid": "125703",
+      "contenttypeid": "12",
+      "title": "설악해변",
+      "createdtime": "20031226090000",
+      "modifiedtime": "20260130153941",
+      "tel": "",
+      "telname": "",
+      "homepage": "양양관광 http://tour.yangyang.go.kr",
+      "firstimage": "https://tong.visitkorea.or.kr/cms/resource/74/3045774_image2_1.jpg",
+      "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/74/3045774_image3_1.jpg",
+      "cpyrhtDivCd": "Type3",
+      "areacode": "",
+      "sigungucode": "",
+      "lDongRegnCd": "51",
+      "lDongSignguCd": "830",
+      "lclsSystm1": "NA",
+      "lclsSystm2": "NA02",
+      "lclsSystm3": "NA020900",
+      "cat1": "",
+      "cat2": "",
+      "cat3": "",
+      "addr1": "강원특별자치도 양양군 강현면 하복리",
+      "addr2": "",
+      "zipcode": "25005",
+      "mapx": "128.623136",
+      "mapy": "38.130212",
+      "mlevel": "6",
+      "overview": "양양 설악해변은 물놀이와 서핑을 즐길 수 있는 곳으로, 여름휴가를 보내기에 좋은 장소이다. 양양읍 북쪽 8㎞ 거리에 위치하고 있는 설악해변은 수심이 얕고 조용하며 설악산, 낙산사, 오색약수 등을 관광할 수 있는 길목에 위치해 있어 가족동반 여행지로 최적지이다. 백사장은 길이 1㎞, 너비 80m의 고운 모래사장으로 이루어져 있고 경사가 완만하여 아이들이 놀기에 적합하다. 인근에 천년 고찰인 낙산사를 비롯하여 의상대와 홍련암, 해수관음상 등 많은 관광자원이 주변에 있어 피서와 관광을 함께 즐길 수 있는 곳이다. 파도가 높아서 물놀이와 서핑하기에 좋으며, 파라솔과 돗자리를 깔고 쉴 수 있는 공간도 있다. 동해바다에 있는 해수욕장 중에서 많이 알려지지 않은 작은 해변이라 한적하고 조용한 바닷가를 찾는 관광객들에게는 인기가 많다. 남쪽으로는 낙산해수욕장이 위치하고 있으며 북쪽으로는 물치항과 후진항이 자리하고 있어 신선한 해산물을 즐기기에도 좋다."
+    }
+  ]
+}

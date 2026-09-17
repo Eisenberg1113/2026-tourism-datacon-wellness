@@ -37,7 +37,7 @@ async function init(){
     $('back-results').href='/recommend?'+back;
     $('course-title').textContent=`${course.region} · ${course.stops[0].name}에서 시작하는 하루`;
     document.title=`${course.region} 코스 상세 · 강원 쉼여행`;
-    $('page-status').textContent=`${course.month} 분석 기준 · ${course.stops.length}곳 · 평균 ${course.score.toFixed(2)}점 · ${routeLabel(course)}`;
+    $('page-status').textContent=`여행일 ${back.get('date')} · ${course.month} 분석 기준 · ${course.stops.length}곳 · 평균 ${course.score.toFixed(2)}점 · ${routeLabel(course)}`;
     const box=$('course-detail');box.hidden=false;box.replaceChildren(text('h2','이 코스를 추천하는 이유'),text('p',course.reason),text('p','아래 정보는 분석 시점과 외부 API 조회 결과를 함께 보여줍니다. 실제 운영 여부는 방문 전에 확인해 주세요.','muted'),text('h2','방문 순서'));
     box.insertBefore(liveSummary(course),box.children[2]);
     if(course.hasClosureWarning)box.insertBefore(text('p','선택한 날짜에 정기휴무로 표시된 방문지가 있습니다. 임시 휴무와 계절 한정 휴무는 방문 전 별도 확인이 필요합니다.','warning-note'),box.children[2]);

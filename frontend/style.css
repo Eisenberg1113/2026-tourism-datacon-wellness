@@ -20,3 +20,6 @@ button,.button-link,.photo-credits summary{font-weight:700}
 .course-map{height:420px;width:100%;border:1px solid var(--line);border-radius:10px;margin:12px 0;z-index:0}.course-marker{background:#234f40;border:2px solid white;border-radius:50%;color:white;text-align:center;line-height:30px;font-size:15px;font-weight:700;box-shadow:0 2px 6px #0005}.course-map .leaflet-popup-content{font-family:system-ui,sans-serif;line-height:1.6}.course-map .leaflet-control a{color:#20392f}@media(max-width:480px){.course-map{height:320px}}
 
 .course-map .leaflet-popup-content a.button-link{color:#fff}
+
+/* Eight-region discovery */
+.region-intro{margin:-4px 0 24px}.region-grid>a{min-width:0}.region-grid .region-badge{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#d4e3d1;color:#25482e;letter-spacing:0}.region-grid .region-badge.preparing{background:#f3ebdc;color:#73562e}.region-grid>a.region-coming{background:#f0f2ea}.region-grid>a.region-coming:hover{background:#e7eddf}.region-grid>a:focus-visible{outline:3px solid var(--green)}#region-help{display:block;margin-top:8px}.empty h3{margin-top:0}.empty a{font-weight:700}

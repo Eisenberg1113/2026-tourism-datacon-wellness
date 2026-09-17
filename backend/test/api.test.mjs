@@ -2,6 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../server.mjs';
 
+test('every homepage slide is served as an image, including the replacement PNG',async()=>{
+  await withApp(async base=>{
+    const html=await (await fetch(base+'/')).text();
+    const sources=[...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match=>match[1]);
+    assert.equal(sources.length,6);
+    assert.equal(sources[0],'/assets/yeongnangho-spring-official.png');
+    for(const source of sources){
+      const response=await fetch(base+source);
+      assert.equal(response.status,200,source);
+      assert.match(response.headers.get('content-type'),/^image\//);
+      const bytes=new Uint8Array(await response.arrayBuffer());
+      assert.ok(bytes.length>1000);
+      if(source.endsWith('.png'))assert.deepEqual([...bytes.slice(0,8)],[137,80,78,71,13,10,26,10]);
+    }
+  });
+});
+
+test('eight regions are selectable and expansion regions report preparing without invented courses',async()=>{
+  await withApp(async base=>{
+    const options=await (await fetch(base+'/api/options')).json();
+    assert.equal(options.regions.length,8);
+    assert.deepEqual(options.pendingRegions,['강릉시','속초시','양양군','동해시']);
+    for(const region of options.pendingRegions){
+      const response=await fetch(base+'/api/recommendations?'+new URLSearchParams({region,date:'2027-03-15',theme:'all'}));
+      assert.equal(response.status,200);
+      const result=await response.json();
+      assert.equal(result.availability,'preparing');assert.equal(result.month,null);
+      assert.deepEqual(result.courses,[]);assert.ok(result.notice.includes(region));
+    }
+  });
+});
+
 async function withApp(fn, options = {}) {
   const server = await createApp({liveM7:false,...options});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -13,7 +45,7 @@ test('real data: region and month filter preserves existing course count and ord
   await withApp(async base => {
     const meta = await (await fetch(base + '/api/options')).json();
     assert.deepEqual(meta.months, ['2026-03', '2026-04']);
-    for (const month of meta.months) for (const [region, count] of [['고성군', 1], ['인제군', 1], ['영월군', 2], ['평창군', 2]]) {
+    for (const month of meta.months) for (const [region, count] of [['고성군', 3], ['인제군', 3], ['영월군', 3], ['평창군', 3]]) {
       const date = month + '-15';
       const response = await fetch(base + '/api/recommendations?' + new URLSearchParams({region, date, theme:'all'}));
       assert.equal(response.status, 200);
@@ -30,6 +62,7 @@ test('real data: region and month filter preserves existing course count and ord
           assert.ok(Number.isFinite(stop.latitude));assert.ok(Number.isFinite(stop.longitude));
           assert.equal(typeof stop.closedOnDate, 'boolean');
           assert.ok(Array.isArray(stop.closedWeekdays));
+          assert.doesNotMatch(stop.name,/캠핑|캠프|글램핑|리조트|펜션|콘도/);
         }
         const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(course.id)+'?date='+encodeURIComponent(date))).json();
         assert.deepEqual(detail,course);
@@ -159,4 +192,22 @@ test('M7 live weather and road route are attached when enabled', async () => {
     assert.equal(detail.weather.status,'live');
     assert.equal(detail.route.status,'live');
   }, {liveM7:true,todayKst:'2026-03-15',fetchImpl});
+});
+
+test('2027 dates reuse 2026 analysis but closures follow actual travel weekday', async()=>{
+  await withApp(async base=>{
+    const get=async date=>(await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date,theme:'all'}))).json();
+    const old=await get('2026-03-15');
+    const next=await get('2027-03-15');
+    assert.equal(next.date,'2027-03-15');assert.equal(next.month,'2026-03');
+    assert.deepEqual(next.courses.map(c=>[c.id,c.score]),old.courses.map(c=>[c.id,c.score]));
+    for(const c of next.courses){
+      for(const s of c.stops)assert.equal(s.closedOnDate,s.closedWeekdays.includes('월'));
+      const detail=await (await fetch(base+'/api/courses/'+encodeURIComponent(c.id)+'?date=2027-03-15')).json();
+      assert.deepEqual(detail,c);
+    }
+    assert.equal((await get('2027-04-30')).month,'2026-04');
+    for(const date of ['2027-02-28','2027-05-01','2027-04-31','2028-03-15'])
+      assert.equal((await fetch(base+'/api/recommendations?'+new URLSearchParams({region:'인제군',date}))).status,400);
+  });
 });
