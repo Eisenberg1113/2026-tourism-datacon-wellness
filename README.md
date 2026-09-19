@@ -1,5 +1,7 @@
 # TourAPI 관광지 데이터 수집 (강원 비수기 웰니스 관광 코스 추천 서비스)
 
+최종 통합 검수 및 배포 전 확인: [docs/FINAL_QA.md](docs/FINAL_QA.md) (2026-09-18).
+
 ## 웹 MVP 실행
 
 Node.js 24 / npm 11 설치 후 저장소 루트에서 `npm ci`, `npm start`를 실행하고 [http://localhost:3000](http://localhost:3000)에 접속합니다. 개발은 `npm run dev`, API 검증은 `npm test`입니다.

@@ -1,10 +1,19 @@
 # 영랑호 첫 화면 사진 출처 조사 (2026-09-17)
 
-## 최종 적용: 유사한 공식 사진으로 교체
+## 현재 적용 (2026-09-18): 속초시청 관광과 제공 사진
+
+- 파일: `frontend/assets/yeongnangho-sokcho.jpg` (8256×5504, 18,482,985바이트).
+- 사용자가 속초시청 관광과에 전화하여 제공받았다고 설명한 JPG를 요청에 따라 첫 번째 슬라이드에 적용했다.
+- 원본 파일을 변형 없이 복사했으며 기존 화면 비율 맞춤 및 어두운 오버레이를 유지한다.
+- 화면 출처: 속초 영랑호 · 속초시청 관광과 제공.
+- 이전 이미지의 공공누리 제1유형 표시는 새 사진에 승계하지 않는다.
+- 아래 내용은 이전 사진의 조사 및 적용 이력이다.
+
+## 이전 적용: 유사한 공식 사진으로 교체
 
 사용자가 동일 사진 대신 비슷한 사진 사용을 요청하여 아래 공식 이미지로 다시 교체했다.
 
-- 현재 적용: `frontend/assets/yeongnangho-spring-official.png` (967×644).
+- 이전 적용: `frontend/assets/yeongnangho-spring-official.png` (967×644).
 - 제공: 강원특별자치도 자연생태과, 2026-03-31 「4월 지질·생태명소」 속초 영랑호 선정 보도자료.
 - 출처: https://state.gwd.go.kr/portal/briefing/pressRelease?seq=8005
 - 첨부 HWP: https://state.gwd.go.kr/egf/bp/common/front/258575/download

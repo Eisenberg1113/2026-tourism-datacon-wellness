@@ -88,6 +88,8 @@ export async function fetchCourseWeather(course, date, {enabled, fetchImpl, time
     ].join(','));
     const body = await fetchJson(url, fetchImpl, timeoutMs);
     const daily = body.daily || {};
+    const fields=['temperature_2m_min','temperature_2m_max','precipitation_sum','precipitation_probability_max','wind_speed_10m_max','weather_code'];
+    if(fields.some(key=>!Number.isFinite(daily[key]?.[0])))throw new Error('incomplete forecast');
     const result = {
       status: 'live',
       date,
@@ -120,6 +122,8 @@ export async function fetchCourseRoute(course, {enabled, fetchImpl, timeoutMs} =
     const body = await fetchJson(url, fetchImpl, timeoutMs);
     if (body.code !== 'Ok' || !body.routes?.[0]) throw new Error('no route');
     const route = body.routes[0];
+    const validMetric=value=>Number.isFinite(value)&&value>=0;
+    if(!validMetric(route.distance)||!validMetric(route.duration)||!Array.isArray(route.legs)||route.legs.length!==stops.length-1||route.legs.some(leg=>!validMetric(leg.distance)||!validMetric(leg.duration))||!Array.isArray(route.geometry?.coordinates)||route.geometry.coordinates.length<2||route.geometry.coordinates.some(point=>!Array.isArray(point)||point.length<2||!Number.isFinite(point[0])||!Number.isFinite(point[1])||Math.abs(point[0])>180||Math.abs(point[1])>90))throw new Error('incomplete route');
     return {
       status: 'live',
       source: 'OSRM driving',

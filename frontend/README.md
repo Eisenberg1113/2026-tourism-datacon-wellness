@@ -1,11 +1,11 @@
 # 웹 화면
 
-HTML/CSS/JavaScript 화면은 이 폴더에서 개발한다. 홈, 코스 추천, 코스 상세, 관광지 상세, 추천 기준을 별도 페이지로 제공한다. 홈에는 Wikimedia Commons 고해상도 사진 6장을 배경으로 사용하며 3초마다 자동 전환한다. 좌우 버튼으로도 전환할 수 있으며, 수동 전환 후 3초부터 다시 계산한다. 다른 탭을 보는 동안에는 자동 전환을 멈춘다.
+HTML/CSS/JavaScript 화면은 이 폴더에서 개발한다. 홈, 코스 추천, 코스 상세, 관광지 상세, 추천 기준을 별도 페이지로 제공한다. 홈에는 속초시청 관광과 제공 영랑호 사진 1장과 Wikimedia Commons 사진 5장을 배경으로 사용하며 3초마다 자동 전환한다. 좌우 버튼으로도 전환할 수 있으며, 수동 전환 후 3초부터 다시 계산한다. 다른 탭을 보는 동안에는 자동 전환을 멈춘다.
 
 저장소 루트에서 `npm ci`, `npm start` 후 http://localhost:3000 에 접속한다. HTML 파일을 직접 열지 않는다. Node 서버가 정적 파일과 API를 같은 주소로 제공한다.
 
 - `index.html` + `home.js` (`/`): 사진 배경, 소개와 지역 선택
-- `assets/landscape-1.jpg` ~ `landscape-6.jpg`: 홈 배경 사진 원본
+- `assets/yeongnangho-sokcho.jpg` 및 `assets/landscape-2.jpg` ~ `landscape-6.jpg`: 현재 홈 배경 사진 원본
 - `recommend.html` + `recommend.js` (`/recommend`): 조건 입력과 추천 결과
 - `course.html` + `course.js` (`/course?id=...`): 코스 및 방문 순서
 - `attraction.html` + `attraction.js` (`/attraction?id=...&month=...`): 관광지 상세와 최신 조회

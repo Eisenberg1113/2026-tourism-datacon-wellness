@@ -81,6 +81,7 @@ export async function loadData() {
     const result=courses.find(c=>c.id===id);
     if(!result)throw new HttpError(404,'코스를 찾을 수 없습니다.');
     if(!date)return result;
+    if(!/^202[67]-(03|04)-\d{2}$/.test(date)||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||result.month!=="2026-"+date.slice(5,7))throw new HttpError(400,"코스의 분석월과 일치하는 2026년 또는 2027년의 올바른 여행 날짜를 입력해 주세요.");
     const targetWeekday=weekdayOf(date);
     const stopsWithWarning=result.stops.map(s=>({...s,closedOnDate:s.closedWeekdays.includes(targetWeekday)}));
     return {...result,stops:stopsWithWarning,hasClosureWarning:stopsWithWarning.some(s=>s.closedOnDate)};

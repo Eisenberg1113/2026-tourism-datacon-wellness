@@ -2,18 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../server.mjs';
 
-test('every homepage slide is served as an image, including the replacement PNG',async()=>{
+test('every homepage slide is served as an image, including the supplied Yeongnangho JPEG',async()=>{
   await withApp(async base=>{
     const html=await (await fetch(base+'/')).text();
     const sources=[...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match=>match[1]);
     assert.equal(sources.length,6);
-    assert.equal(sources[0],'/assets/yeongnangho-spring-official.png');
+    assert.equal(sources[0],'/assets/yeongnangho-sokcho.jpg');
     for(const source of sources){
       const response=await fetch(base+source);
       assert.equal(response.status,200,source);
       assert.match(response.headers.get('content-type'),/^image\//);
       const bytes=new Uint8Array(await response.arrayBuffer());
       assert.ok(bytes.length>1000);
+      if(source.endsWith('.jpg'))assert.deepEqual([...bytes.slice(0,3)],[255,216,255]);
       if(source.endsWith('.png'))assert.deepEqual([...bytes.slice(0,8)],[137,80,78,71,13,10,26,10]);
     }
   });

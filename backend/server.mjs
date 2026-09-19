@@ -9,6 +9,7 @@ const assets=new Map([
   ...['index','recommend','course','attraction','criteria'].map(page=>[page==='index'?'/':'/'+page,[page+'.html','text/html; charset=utf-8']]),
   ...['app','recommend','course','attraction','home','course-map'].map(script=>['/'+script+'.js',[script+'.js','text/javascript; charset=utf-8']]),
   ...[1,2,3,4,5,6].map(n=>['/assets/landscape-'+n+'.jpg',['assets/landscape-'+n+'.jpg','image/jpeg']]),
+  ['/assets/yeongnangho-sokcho.jpg',['assets/yeongnangho-sokcho.jpg','image/jpeg']],
   ['/assets/yeongnangho-spring-official.png',['assets/yeongnangho-spring-official.png','image/png']],
   ['/vendor/leaflet.js',['../node_modules/leaflet/dist/leaflet.js','text/javascript; charset=utf-8']],
   ['/vendor/leaflet.css',['../node_modules/leaflet/dist/leaflet.css','text/css; charset=utf-8']],
