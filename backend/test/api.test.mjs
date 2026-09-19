@@ -7,7 +7,7 @@ test('every homepage slide is served as an image, including the supplied Yeongna
     const html=await (await fetch(base+'/')).text();
     const sources=[...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match=>match[1]);
     assert.equal(sources.length,6);
-    assert.equal(sources[0],'/assets/yeongnangho-sokcho.jpg');
+    assert.equal(sources[0],'/assets/yeongnangho-web.jpg');
     for(const source of sources){
       const response=await fetch(base+source);
       assert.equal(response.status,200,source);

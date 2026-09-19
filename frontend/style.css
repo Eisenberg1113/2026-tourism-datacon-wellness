@@ -23,3 +23,6 @@ button,.button-link,.photo-credits summary{font-weight:700}
 
 /* Eight-region discovery */
 .region-intro{margin:-4px 0 24px}.region-grid>a{min-width:0}.region-grid .region-badge{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#d4e3d1;color:#25482e;letter-spacing:0}.region-grid .region-badge.preparing{background:#f3ebdc;color:#73562e}.region-grid>a.region-coming{background:#f0f2ea}.region-grid>a.region-coming:hover{background:#e7eddf}.region-grid>a:focus-visible{outline:3px solid var(--green)}#region-help{display:block;margin-top:8px}.empty h3{margin-top:0}.empty a{font-weight:700}
+
+/* Keep the mountain range and lake reflection in view on portrait screens. */
+@media(max-width:800px){.hero-photo:first-child{object-position:68% center}}
